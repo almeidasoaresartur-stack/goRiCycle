@@ -7,8 +7,8 @@
     "samsung_phones",
     "google_phones"
   ],
-  "scraped_at": "2026-11-27T16:47:42.757302+00:00",
-  "total_products": 39,
+  "scraped_at": "2026-11-28T15:39:55.440550+00:00",
+  "total_products": 40,
   "products": [
     {
       "source": "iservices",
@@ -828,8 +828,29 @@
       "is_available": true,
       "affiliate_enabled": false,
       "affiliate_network": null
+    },
+    {
+      "source": "iservices",
+      "scraped_at": "2026-11-28T15:39:55.440550+00:00",
+      "product_id": "iservices_2059-ipad-air-11-2024-6a-geracao_bom",
+      "category": "ipads",
+      "brand": "Apple",
+      "model": "iPad Air 11\" 2024 (6ª Geração)",
+      "storage": null,
+      "color": null,
+      "grade": "Bom",
+      "price": 640.22,
+      "original_price": null,
+      "currency": "EUR",
+      "warranty_months": 36,
+      "url": "https://iservices.pt/produto/2059-ipad-air-11-2024-6a-geracao",
+      "image_url": "https://r.iservices.pt/common/online_products/ipad-air-11-2024-6a-generacion-1793718828.jpg",
+      "source_page": "https://iservices.pt/produto/1918-ipad-pro-11-2022-4a-geracao",
+      "is_available": true,
+      "affiliate_enabled": false,
+      "affiliate_network": null
     }
   ],
-  "validated_at": "2026-11-27T17:49:58.058104+00:00",
-  "merged_at": "2026-11-27T17:49:58.219287+00:00"
+  "validated_at": "2026-11-28T16:37:31.764514+00:00",
+  "merged_at": "2026-11-28T16:37:31.971464+00:00"
 }
