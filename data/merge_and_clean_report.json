@@ -1,11 +1,11 @@
 {
-  "merged_at": "2026-11-28T16:37:32.031371+00:00",
+  "merged_at": "2026-11-29T13:22:11.435694+00:00",
   "dry_run": false,
   "per_source": [
     {
       "source": "iservices",
-      "total": 40,
-      "kept": 40,
+      "total": 37,
+      "kept": 37,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -24,8 +24,8 @@
     },
     {
       "source": "swappie",
-      "total": 92,
-      "kept": 92,
+      "total": 88,
+      "kept": 88,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -34,8 +34,8 @@
     },
     {
       "source": "certideal",
-      "total": 178,
-      "kept": 160,
+      "total": 177,
+      "kept": 159,
       "removed": 0,
       "removed_by_relevance": 18,
       "corrections_applied": 0,
@@ -54,7 +54,7 @@
     }
   ],
   "combined": {
-    "total_unique": 691,
+    "total_unique": 683,
     "removed_on_merge": 0,
     "removed_by_relevance": 19,
     "corrections_applied": 0,

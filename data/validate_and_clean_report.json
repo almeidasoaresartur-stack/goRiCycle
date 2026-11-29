@@ -1,15 +1,15 @@
 {
-  "validated_at": "2026-11-28T16:37:31.741565+00:00",
+  "validated_at": "2026-11-29T12:48:44.728302+00:00",
   "dry_run": false,
-  "check_live": false,
+  "check_live": true,
   "sources": {
     "iservices": {
-      "total": 40,
-      "kept": 40,
+      "total": 37,
+      "kept": 37,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 37,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
@@ -21,19 +21,19 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 123,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "swappie": {
-      "total": 92,
-      "kept": 92,
+      "total": 88,
+      "kept": 88,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 88,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
@@ -41,12 +41,20 @@
     },
     "certideal": {
       "total": 178,
-      "kept": 178,
-      "removed": 0,
-      "reasons": {},
-      "removed_items": [],
-      "live_checked": 0,
-      "live_failed": 0,
+      "kept": 177,
+      "removed": 1,
+      "reasons": {
+        "404 Not Found": 1
+      },
+      "removed_items": [
+        {
+          "model": "iPhone 11 Pro Max meia‑noite",
+          "url": "https://www.certideal.pt/iphone-11-pro-max-recondicionado/iphone-11-pro-max-64-gb-verde-meia‑noite-correto-6007",
+          "reason": "404 Not Found"
+        }
+      ],
+      "live_checked": 178,
+      "live_failed": 1,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
@@ -57,16 +65,18 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
-      "live_failed": 0,
-      "inconclusive": {},
+      "live_checked": 1541,
+      "live_failed": 1,
+      "inconclusive": {
+        "Inconclusivo: HTTP 429 (bloqueio/limite)": 1
+      },
       "live_check_stopped": false,
       "live_removal_aborted": false
     }
   },
   "summary": {
-    "total": 1974,
-    "kept": 1974,
-    "removed": 0
+    "total": 1967,
+    "kept": 1966,
+    "removed": 1
   }
 }
