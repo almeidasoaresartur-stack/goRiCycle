@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-11-29T12:01:46.277143+00:00",
-  "mode": "full",
+  "run_at": "2026-11-30T19:27:35.459017+00:00",
+  "mode": "incremental",
   "categories": [
     "iphones",
     "ipads",
@@ -16,48 +16,56 @@
         "iphones": 1539
       },
       "errors": 0,
-      "unavailable": 1479
+      "unavailable": 1481
     },
     "iservices": {
-      "total": 37,
+      "total": 1,
       "by_category": {
-        "iphones": 27,
-        "ipads": 10,
+        "iphones": 1,
+        "ipads": 0,
         "tablets": 0,
         "samsung_phones": 0,
         "google_phones": 0
       },
       "errors": 0,
-      "removed_out_of_stock": 0,
+      "removed_out_of_stock": 3,
       "skipped_unavailable": 0
     },
     "refurbed": {
-      "total": 0,
-      "by_category": {},
-      "errors": 1,
-      "fatal_error": "Page.wait_for_selector: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator(\".product-list-container\") to be visible\n"
+      "total": 129,
+      "by_category": {
+        "iphones": 51,
+        "tablets": 39,
+        "ipads": 28,
+        "samsung_phones": 8,
+        "google_phones": 3
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "removed_out_of_stock": 0,
+      "dedup_removed": 10
     },
     "swappie": {
-      "total": 88,
+      "total": 97,
       "by_category": {
-        "iphones": 55,
-        "ipads": 33
+        "iphones": 66,
+        "ipads": 31
       },
       "errors": 0,
       "removed_out_of_stock": 0
     },
     "certideal": {
-      "total": 178,
+      "total": 153,
       "by_category": {
-        "iphones": 102,
-        "ipads": 7,
-        "samsung_phones": 69
+        "iphones": 107,
+        "ipads": 6,
+        "samsung_phones": 40
       },
       "errors": 0,
       "removed_out_of_stock": 0
     }
   },
-  "grand_total": 1844,
+  "grand_total": 1921,
   "affiliate_revenue_estimate": {
     "iservices": {
       "commission_pct": null,
