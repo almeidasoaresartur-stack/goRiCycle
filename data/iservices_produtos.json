@@ -7,8 +7,8 @@
     "samsung_phones",
     "google_phones"
   ],
-  "scraped_at": "2026-11-30T19:27:53.854871+00:00",
-  "total_products": 35,
+  "scraped_at": "2026-12-01T02:24:22.887058+00:00",
+  "total_products": 34,
   "products": [
     {
       "source": "iservices",
@@ -705,27 +705,6 @@
     },
     {
       "source": "iservices",
-      "scraped_at": "2026-11-29T12:01:54.256610+00:00",
-      "product_id": "iservices_1654-ipad-pro-129-2022-6a-geracao_bom",
-      "category": "ipads",
-      "brand": "Apple",
-      "model": "iPad Pro 12.9\" 2022 (6ª Geração)",
-      "storage": null,
-      "color": null,
-      "grade": "Bom",
-      "price": 1113.32,
-      "original_price": 1.0,
-      "currency": "EUR",
-      "warranty_months": 36,
-      "url": "https://iservices.pt/produto/1654-ipad-pro-129-2022-6a-geracao",
-      "image_url": "https://r.iservices.pt/common/online_products/ipad-pro-129-2022-6th-generation.png",
-      "source_page": "https://iservices.pt/produto/1614-ipad-pro-11-2020-2a-geracao",
-      "is_available": true,
-      "affiliate_enabled": false,
-      "affiliate_network": null
-    },
-    {
-      "source": "iservices",
       "scraped_at": "2026-11-30T19:27:53.854871+00:00",
       "product_id": "iservices_770-iphone-xs-max_bom",
       "category": "iphones",
@@ -746,6 +725,6 @@
       "affiliate_network": null
     }
   ],
-  "validated_at": "2026-11-30T20:23:49.376489+00:00",
-  "merged_at": "2026-11-30T20:23:49.634166+00:00"
+  "validated_at": "2026-12-01T03:26:23.997355+00:00",
+  "merged_at": "2026-12-01T03:26:24.240807+00:00"
 }
