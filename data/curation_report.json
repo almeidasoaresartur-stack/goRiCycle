@@ -1,40 +1,40 @@
 {
-  "curated_at": "2026-12-01T03:26:24+00:00",
+  "curated_at": "2026-12-02T04:04:52+00:00",
   "alerts": [],
   "stores": {
     "iservices": {
-      "hoje_bruto": 34,
+      "hoje_bruto": 35,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 34,
+      "final": 35,
       "blocked": false,
-      "ontem": 35
+      "ontem": 34
     },
     "refurbed": {
-      "hoje_bruto": 127,
+      "hoje_bruto": 122,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 127,
+      "final": 122,
       "blocked": false,
-      "ontem": 129
+      "ontem": 127
     },
     "swappie": {
-      "hoje_bruto": 83,
+      "hoje_bruto": 99,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 83,
+      "final": 99,
       "blocked": false,
-      "ontem": 97
+      "ontem": 83
     },
     "certideal": {
-      "hoje_bruto": 140,
+      "hoje_bruto": 135,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 140,
+      "final": 135,
       "blocked": false,
       "ontem": 140
     },
@@ -48,5 +48,5 @@
       "ontem": 276
     }
   },
-  "total_final": 660
+  "total_final": 667
 }
