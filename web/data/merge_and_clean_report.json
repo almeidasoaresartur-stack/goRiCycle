@@ -1,11 +1,11 @@
 {
-  "merged_at": "2026-12-04T15:53:24.273887+00:00",
+  "merged_at": "2026-12-05T16:40:59.110238+00:00",
   "dry_run": false,
   "per_source": [
     {
       "source": "iservices",
-      "total": 34,
-      "kept": 34,
+      "total": 33,
+      "kept": 33,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -14,8 +14,8 @@
     },
     {
       "source": "refurbed",
-      "total": 124,
-      "kept": 124,
+      "total": 121,
+      "kept": 121,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -24,8 +24,8 @@
     },
     {
       "source": "swappie",
-      "total": 93,
-      "kept": 93,
+      "total": 96,
+      "kept": 96,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -44,19 +44,19 @@
     },
     {
       "source": "callphone",
-      "total": 276,
+      "total": 1541,
       "kept": 276,
-      "removed": 0,
-      "removed_by_relevance": 0,
+      "removed": 1264,
+      "removed_by_relevance": 1,
       "corrections_applied": 0,
       "marked_unavailable": 0,
       "dropped_unavailable": 0
     }
   ],
   "combined": {
-    "total_unique": 658,
+    "total_unique": 657,
     "removed_on_merge": 0,
-    "removed_by_relevance": 2,
+    "removed_by_relevance": 3,
     "corrections_applied": 0,
     "marked_unavailable": 0,
     "dropped_unavailable": 0

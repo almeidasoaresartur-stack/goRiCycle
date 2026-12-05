@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-04T15:00:13.054780+00:00",
+  "run_at": "2026-12-05T15:45:22.547134+00:00",
   "mode": "incremental",
   "categories": [
     "iphones",
@@ -10,10 +10,13 @@
   ],
   "sources": {
     "callphone": {
-      "total": 0,
-      "by_category": {},
-      "errors": 1,
-      "fatal_error": "https://www.callphone.pt/products.json?limit=250&page=1: HTTP 401"
+      "total": 1541,
+      "by_category": {
+        "ipads": 2,
+        "iphones": 1539
+      },
+      "errors": 0,
+      "unavailable": 1482
     },
     "iservices": {
       "total": 0,
@@ -25,28 +28,27 @@
         "google_phones": 0
       },
       "errors": 0,
-      "removed_out_of_stock": 0,
+      "removed_out_of_stock": 1,
       "skipped_unavailable": 0
     },
     "refurbed": {
-      "total": 124,
+      "total": 121,
       "by_category": {
-        "iphones": 51,
-        "ipads": 28,
-        "tablets": 37,
-        "samsung_phones": 5,
-        "google_phones": 3
+        "iphones": 52,
+        "ipads": 32,
+        "tablets": 31,
+        "samsung_phones": 6
       },
       "errors": 0,
       "timeouts": 0,
       "removed_out_of_stock": 0,
-      "dedup_removed": 9
+      "dedup_removed": 14
     },
     "swappie": {
-      "total": 93,
+      "total": 96,
       "by_category": {
-        "iphones": 63,
-        "ipads": 30
+        "iphones": 64,
+        "ipads": 32
       },
       "errors": 0,
       "removed_out_of_stock": 0
@@ -62,7 +64,7 @@
       "removed_out_of_stock": 0
     }
   },
-  "grand_total": 350,
+  "grand_total": 1891,
   "affiliate_revenue_estimate": {
     "iservices": {
       "commission_pct": null,
