@@ -1,7 +1,7 @@
 {
-  "validated_at": "2026-12-05T16:40:58.857603+00:00",
+  "validated_at": "2026-12-06T12:50:16.092373+00:00",
   "dry_run": false,
-  "check_live": false,
+  "check_live": true,
   "sources": {
     "iservices": {
       "total": 33,
@@ -9,31 +9,31 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 33,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "refurbed": {
-      "total": 121,
-      "kept": 121,
+      "total": 117,
+      "kept": 117,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 117,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "swappie": {
-      "total": 96,
-      "kept": 96,
+      "total": 91,
+      "kept": 91,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 91,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
@@ -41,12 +41,30 @@
     },
     "certideal": {
       "total": 133,
-      "kept": 133,
-      "removed": 0,
-      "reasons": {},
-      "removed_items": [],
-      "live_checked": 0,
-      "live_failed": 0,
+      "kept": 130,
+      "removed": 3,
+      "reasons": {
+        "404 Not Found": 3
+      },
+      "removed_items": [
+        {
+          "model": "iPhone 11 Pro Max meia‑noite",
+          "url": "https://www.certideal.pt/iphone-11-pro-max-recondicionado/iphone-11-pro-max-64-gb-verde-meia‑noite-correto-6007",
+          "reason": "404 Not Found"
+        },
+        {
+          "model": "iPhone 11 Pro Max ...",
+          "url": "https://www.certideal.pt/iphone-11-pro-max-recondicionado/iphone-11-pro-max-256-gb-verde-meia‑noite-correto-6014",
+          "reason": "404 Not Found"
+        },
+        {
+          "model": "iPhone 11 Pro meia‑noite",
+          "url": "https://www.certideal.pt/iphone-11-pro-recondicionado/iphone-11-pro-256-gb-verde-meia‑noite-correto-6006",
+          "reason": "404 Not Found"
+        }
+      ],
+      "live_checked": 133,
+      "live_failed": 3,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
@@ -57,7 +75,7 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 1541,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
@@ -65,8 +83,8 @@
     }
   },
   "summary": {
-    "total": 1924,
-    "kept": 1924,
-    "removed": 0
+    "total": 1915,
+    "kept": 1912,
+    "removed": 3
   }
 }
