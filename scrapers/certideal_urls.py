@@ -45,22 +45,26 @@ CERTIDEAL_URLS: dict[str, list[dict[str, str]]] = {
         {"model": "iPhone XS Max", "url": "https://www.certideal.pt/iphone-xs-max-recondicionado-208"},
         {"model": "iPhone XS", "url": "https://www.certideal.pt/iphone-xs-recondicionado-207"},
     ],
-    # Verificado por HTTP em 2026-10-06. Mantidas só famílias com grelha
-    # PrestaShop (ajax_block_product) e pelo menos um SKU com preço.
+    # Verificado por HTTP em 2026-10-06 e de novo em 2026-12-09.
+    # Mantidas só famílias com grelha PrestaShop (ajax_block_product) e SKU com preço.
     # Fora: redirects 302 /ipad → tablettes-reconditionnees-118
-    # (ipad-11-wifi-580, ipad-10-wifi-5g-369, ipad-9-wifi-5g-316),
-    # páginas 200 sem grelha (ipad-air-348, ipad-349, ipad-pro-129-2021-wifi-339)
+    # (ipad-11-wifi-580, ipad-10-wifi-5g-369, ipad-9-wifi-5g-316)
     # e ipad-air-6-wifi-649 (loop de redirect).
-    # 2026-10-12: a listagem geral de iPads (destino dos redirects acima) passa a ser
-    # lida directamente — é a única página que lista todos os SKUs de iPad com preço.
+    # 2026-10-12: a listagem geral de iPads passa a ser lida directamente.
     # O redirect /ipad → http://…/tablettes-reconditionnees-118 desce para HTTP e pode
     # pendurar; por isso usa-se o URL HTTPS canónico da listagem.
+    # 2026-12-09: a home ainda liga ipad-349, ipad-air-348, ipad-mini-350,
+    # ipad-pro-347 e ipad-recondicionados-118, mas o ar e o pro são páginas
+    # editoriais sem grelha. ipad-mini-6-wifi-365 e ipad-pro-129-2021-wifi-5g-340
+    # fazem 302 para /ipad-mini e /ipad-pro, que respondem 404. A grelha de SKUs
+    # está na listagem geral, em ipad-349, ipad-mini-350 e nas famílias de modelo
+    # ipad-8-2020-a12-series-783 e ipad-mini-6-wifi-5g-366. A paginação (?p=) veio vazia.
     "ipads": [
         {"model": "iPad (listagem geral)", "url": CANONICAL_IPAD_LISTING_URL},
+        {"model": "iPad", "url": "https://www.certideal.pt/ipad-349"},
         {"model": "iPad Mini", "url": "https://www.certideal.pt/ipad-mini-350"},
-        {"model": "iPad Mini 6 WiFi", "url": "https://www.certideal.pt/ipad-mini-6-wifi-365"},
-        {"model": "iPad Pro", "url": "https://www.certideal.pt/ipad-pro-347"},
-        {"model": "iPad Pro 2021 WiFi 5G", "url": "https://www.certideal.pt/ipad-pro-129-2021-wifi-5g-340"},
+        {"model": "iPad Mini 6 WiFi + 5G", "url": "https://www.certideal.pt/ipad-mini-6-wifi-5g-366"},
+        {"model": "iPad 8 (2020)", "url": "https://www.certideal.pt/ipad-8-2020-a12-series-783"},
     ],
     "samsung_phones": [
         {"model": "Samsung Galaxy A03 461", "url": "https://www.certideal.pt/samsung-galaxy-a03-461"},

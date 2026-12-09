@@ -14,6 +14,8 @@ import json
 import logging
 import re
 import sys
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -540,14 +542,115 @@ def is_unrelated_catalog_hub(requested_url: str, final_url: str) -> bool:
     return any(marker in final_slug for marker in _GENERIC_HUB_MARKERS)
 
 
-def open_listing_url(page: Page, url: str) -> int | None:
-    """Abre URL e devolve o status HTTP, ou None se a navegação falhar."""
+def listing_status_ok(status: int | None) -> bool:
+    """True para qualquer 2xx.
+
+    Desde 2026-12-08 o Chromium no GitHub Actions recebe HTTP 202 (Accepted)
+    nas listagens Certideal, com a grelha no HTML. Exigir exactamente 200
+    saltava todas as famílias e gravava 0 ofertas.
+    """
+    return status is not None and 200 <= status < 300
+
+
+def listing_html_has_products(html: str | None) -> bool:
+    return bool(html) and "ajax_block_product" in html
+
+
+def _navigate(page: Page, url: str) -> int | None:
     try:
         response = page.goto(url, wait_until="domcontentloaded", timeout=60_000)
     except Exception as exc:
         logger.error("Erro ao abrir %s: %s", url, exc)
         return None
     return response.status if response else None
+
+
+def _listing_dom_ready(page: Page, timeout_ms: int = 2_000) -> bool:
+    try:
+        page.locator(SEL["product_card"]).first.wait_for(state="attached", timeout=timeout_ms)
+        return page.locator(SEL["product_card"]).count() > 0
+    except Exception:
+        return False
+
+
+def fetch_listing_html(url: str) -> str | None:
+    """GET directo (sem browser). O ELB devolve 200 a este cliente quando o Chromium leva 202."""
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": CFG["user_agent"],
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "pt-PT,pt;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            if not listing_status_ok(response.status):
+                return None
+            return response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        logger.info("HTTP directo %s: %s", url, exc.code)
+        return None
+    except Exception as exc:
+        logger.warning("HTTP directo falhou %s: %s", url, exc)
+        return None
+
+
+def _render_listing_html(page: Page, url: str, html: str) -> bool:
+    """Substitui o documento da navegação pelo HTML já obtido, mantendo o URL."""
+    target = url.split("?")[0].rstrip("/")
+
+    def handler(route) -> None:
+        request = route.request
+        request_url = request.url.split("?")[0].rstrip("/")
+        if request.resource_type == "document" and request_url == target:
+            route.fulfill(
+                status=200,
+                content_type="text/html; charset=utf-8",
+                body=html,
+            )
+            return
+        route.continue_()
+
+    page.route("**/*", handler)
+    try:
+        _navigate(page, url)
+        return _listing_dom_ready(page)
+    finally:
+        try:
+            page.unroute("**/*", handler)
+        except Exception:
+            pass
+
+
+def open_listing_url(page: Page, url: str) -> int | None:
+    """Abre URL e devolve o status HTTP, ou None se a navegação falhar.
+
+    HTTP 202 com grelha conta como sucesso. Se o browser não trouxer cartões
+    (desafio do ELB) mas o GET directo tiver a grelha, esse HTML é usado.
+    """
+    status = _navigate(page, url)
+    # 404 é definitivo: não esperar pela grelha nem repetir o GET.
+    if status in (400, 404, 410):
+        return status
+    if _listing_dom_ready(page):
+        if status not in (None, 200):
+            logger.info(
+                "Listagem %s respondeu HTTP %s com grelha — a ler na mesma.",
+                url,
+                status,
+            )
+        return status if status is not None else 200
+
+    html = fetch_listing_html(url)
+    if html is not None and listing_html_has_products(html) and _render_listing_html(page, url, html):
+        logger.warning(
+            "Listagem %s sem grelha no browser (HTTP %s); a usar o HTML directo.",
+            url,
+            status or "desconhecido",
+        )
+        return 200
+    return status
 
 
 def scrape_category_listing(
@@ -564,7 +667,7 @@ def scrape_category_listing(
         logger.info("Listagem: %s", url)
         if not page_ready:
             status = open_listing_url(page, url)
-            if status != 200:
+            if not listing_status_ok(status):
                 logger.warning("URL %s retornou HTTP %s — a saltar.", url, status or "desconhecido")
                 break
             if is_unrelated_catalog_hub(url, page.url):
@@ -664,7 +767,7 @@ def scrape_family_listing(
 ) -> list[dict[str, Any]]:
     """Scrape uma família (ex. iPhone 16). Se não houver SKUs com preço, tenta sub-páginas hub."""
     status = open_listing_url(page, family_url)
-    if status != 200:
+    if not listing_status_ok(status):
         if category in TABLET_HUB_CATEGORIES:
             # Famílias como /ipad-11-wifi-580 não devolvem 200: o goto segue
             # /ipad → http://…/tablettes-reconditionnees-118 e pode pendurar.
@@ -748,6 +851,11 @@ def scrape_family_listing(
         page, CFG["base_url"], require_price=False, strict_wait=False
     )
     if not hub_items:
+        if category in TABLET_HUB_CATEGORIES:
+            # ipad-air-348 / ipad-pro-347 passaram a ser texto editorial, com um
+            # preço «à partir de» no corpo. Não é um SKU.
+            logger.info("Família '%s' sem grelha de produtos.", family_model)
+            return []
         detail = fetch_detail_product(page, family_url)
         if detail:
             detail["source_page"] = family_url
