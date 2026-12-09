@@ -2,12 +2,20 @@
 
 import Image from "next/image";
 
+import { StoreLink } from "@/components/StoreLink";
 import { cleanBaseModel, productImageAlt } from "@/lib/product-display";
 import type { HeroHighlight } from "@/lib/hero-highlights";
 
 type HeroHighlightsProps = {
   highlights: HeroHighlight[];
 };
+
+function outboundProductName(model: string, storage: string | null): string {
+  const name = cleanBaseModel(model);
+  const capacity = highlightCapacityLabel(storage);
+  if (!capacity || name.toLowerCase().includes(capacity.toLowerCase())) return name;
+  return `${name} ${capacity}`;
+}
 
 function highlightCapacityLabel(storage: string | null): string | null {
   if (!storage) return null;
@@ -25,11 +33,14 @@ export function HeroHighlights({ highlights }: HeroHighlightsProps) {
         {highlights.map((product) => {
           const capacity = product.priceFrom ? null : highlightCapacityLabel(product.storage);
           return (
-            <a
+            <StoreLink
               key={`${product.storeSlug}-${product.productId}`}
-              href={product.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              store={product.storeSlug}
+              listingId={product.productId}
+              model={product.model}
+              storage={product.storage}
+              product={outboundProductName(product.model, product.storage)}
+              price={product.price}
               className="flex min-h-[44px] min-w-[150px] max-w-[170px] flex-shrink-0 snap-start items-center gap-2 rounded-xl border border-gray-100 bg-white px-3 py-2 transition-all duration-150 hover:border-gray-300 hover:shadow-sm md:min-w-0 md:max-w-none md:w-full"
             >
             <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg bg-gray-50">
@@ -62,7 +73,7 @@ export function HeroHighlights({ highlights }: HeroHighlightsProps) {
                 })}
               </p>
             </div>
-            </a>
+            </StoreLink>
           );
         })}
       </div>

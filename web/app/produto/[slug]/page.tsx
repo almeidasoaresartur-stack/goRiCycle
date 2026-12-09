@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProductCardImage } from "@/components/ProductCardImage";
 import { RelatedBlogPosts } from "@/components/RelatedBlogPosts";
 import { SiteFooter } from "@/components/SiteFooter";
+import { StoreLink } from "@/components/StoreLink";
 import { StoreLogo } from "@/components/StoreLogo";
 import {
   brandHubPath,
@@ -26,7 +27,6 @@ import {
 import { productImageAlt } from "@/lib/product-display";
 import { getProductImage, techToImageCategory } from "@/lib/productImages";
 import { getCatalogStats } from "@/lib/products";
-import { resolveListingUrl } from "@/lib/product-urls";
 import {
   absoluteMediaUrl,
   buildProductJsonLd,
@@ -142,14 +142,6 @@ export default async function ProductPage({ params }: PageProps) {
   const imageUrl =
     best.imageUrl ?? getProductImage(best.model, techToImageCategory(best.tech));
 
-  const bestStoreUrl = resolveListingUrl({
-    store: best.storeSlug,
-    model: best.model,
-    storage: best.storage,
-    url: best.url,
-    affiliateEnabled: best.storeSlug === "swappie" || best.storeSlug === "refurbed",
-  });
-
   const brand = resolveProductBrand(best);
   const categoryHref = techHubPath(best.tech);
   const brandHref = brandHubPath(brand);
@@ -222,15 +214,18 @@ export default async function ProductPage({ params }: PageProps) {
                   <span className="text-sm text-slate-500">· {best.grade}</span>
                 </div>
               </div>
-              <a
-                href={bestStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <StoreLink
+                store={best.storeSlug}
+                listingId={best.id}
+                model={best.model}
+                storage={best.storage}
+                product={modelName}
+                price={best.price}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-emerald-900"
               >
                 Ver oferta
                 <ExternalLink className="h-4 w-4" />
-              </a>
+              </StoreLink>
             </div>
           </div>
 
@@ -247,15 +242,6 @@ export default async function ProductPage({ params }: PageProps) {
           </h2>
           <div className="space-y-3">
             {group.map((listing) => {
-              const storeUrl = resolveListingUrl({
-                store: listing.storeSlug,
-                model: listing.model,
-                storage: listing.storage,
-                url: listing.url,
-                affiliateEnabled:
-                  listing.storeSlug === "swappie" || listing.storeSlug === "refurbed",
-              });
-
               return (
                 <div
                   key={listing.id}
@@ -277,15 +263,18 @@ export default async function ProductPage({ params }: PageProps) {
                     <span className="text-lg font-bold text-slate-900">
                       {formatPrice(listing.price)}
                     </span>
-                    <a
-                      href={storeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <StoreLink
+                      store={listing.storeSlug}
+                      listingId={listing.id}
+                      model={listing.model}
+                      storage={listing.storage}
+                      product={formatProductPageName(listing.model, listing.storage)}
+                      price={listing.price}
                       className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-200"
                     >
                       Ver loja
                       <ExternalLink className="h-3 w-3" />
-                    </a>
+                    </StoreLink>
                   </div>
                 </div>
               );

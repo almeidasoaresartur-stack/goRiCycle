@@ -6,15 +6,19 @@ import { Crown, ExternalLink } from "lucide-react";
 import { ProductCardImage } from "@/components/ProductCardImage";
 import { PriceAlertForm } from "@/components/PriceAlertForm";
 import { StoreFilterBadge } from "@/components/StoreFilterBadge";
+import { StoreLink } from "@/components/StoreLink";
 import { StoreLogo } from "@/components/StoreLogo";
 import { trackHighlightClick, trackStoreClick } from "@/lib/analytics";
-import type { AggregatedProduct, ProductListing } from "@/lib/marketplace";
+import type { AggregatedProduct } from "@/lib/marketplace";
 import { GRADE_TIER_OPTIONS } from "@/lib/marketplace";
 import { aggregatedProductIsAvailable } from "@/lib/product-availability";
 import { isDevDebugMode, isSuspiciousListing } from "@/lib/listing-url-debug";
-import { getCleanProductData, productImageAlt } from "@/lib/product-display";
+import {
+  getCleanProductData,
+  productImageAlt,
+  UNKNOWN_STORAGE_LABEL,
+} from "@/lib/product-display";
 import { getProductImage, techToImageCategory } from "@/lib/productImages";
-import { resolveListingUrl } from "@/lib/product-urls";
 import { slugify } from "@/lib/slugify";
 import type { ProductSource } from "@/lib/types";
 
@@ -60,18 +64,6 @@ type ProductCardProps = {
   variant: "highlights" | "catalog";
 };
 
-function listingHref(listing: ProductListing | null | undefined): string {
-  if (!listing) return "#";
-
-  return resolveListingUrl({
-    store: listing.storeSlug,
-    model: listing.model,
-    storage: listing.storage,
-    url: listing.url,
-    affiliateEnabled: listing.storeSlug === "swappie" || listing.storeSlug === "refurbed",
-  });
-}
-
 function handleVerOfertaClick(
   item: AggregatedProduct,
   index: number,
@@ -92,6 +84,19 @@ function handleVerOfertaClick(
   if (variant === "highlights") {
     trackHighlightClick(item.model, index);
   }
+}
+
+function outboundProductName(item: AggregatedProduct): string {
+  const clean = getCleanProductData(item);
+  const storage = clean.storageLabel?.trim();
+  if (
+    !storage ||
+    storage === UNKNOWN_STORAGE_LABEL ||
+    clean.displayName.toLowerCase().includes(storage.toLowerCase())
+  ) {
+    return clean.displayName;
+  }
+  return `${clean.displayName} ${storage}`;
 }
 
 function productPageHref(item: AggregatedProduct): string {
@@ -213,16 +218,19 @@ function ProductGridCard({ item, isBest, activeStoreSlugs, index, variant }: Pro
               {formatPrice(item.minPrice)}
             </p>
           </div>
-          <a
-            href={listingHref(best)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <StoreLink
+            store={best?.storeSlug ?? ""}
+            listingId={best?.id ?? ""}
+            model={best?.model ?? item.model}
+            storage={best?.storage ?? item.storage}
+            product={outboundProductName(item)}
+            price={best?.price ?? item.minPrice}
             onClick={() => handleVerOfertaClick(item, index, variant)}
             className="relative z-10 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition hover:bg-emerald-900 sm:w-auto"
           >
             Ver Oferta
             <ExternalLink className="h-4 w-4" />
-          </a>
+          </StoreLink>
         </div>
 
         <PriceAlertForm
@@ -361,16 +369,19 @@ function ProductListRow({ item, isBest, activeStoreSlugs, index, variant }: Prod
             {formatPrice(item.minPrice)}
           </p>
         </div>
-        <a
-          href={listingHref(best)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <StoreLink
+          store={best?.storeSlug ?? ""}
+          listingId={best?.id ?? ""}
+          model={best?.model ?? item.model}
+          storage={best?.storage ?? item.storage}
+          product={outboundProductName(item)}
+          price={best?.price ?? item.minPrice}
           onClick={() => handleVerOfertaClick(item, index, variant)}
           className="relative z-10 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-emerald-900 sm:w-auto"
         >
           Ver Oferta
           <ExternalLink className="h-4 w-4" />
-        </a>
+        </StoreLink>
       </div>
 
       <PriceAlertForm
