@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // Redirects de saída para as lojas (registam cliques): nunca indexar.
+        disallow: "/ir/",
       },
       // Bots de treino — bloquear
       { userAgent: "GPTBot", disallow: "/" },
@@ -16,13 +18,13 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Applebot-Extended", disallow: "/" },
       { userAgent: "meta-externalagent", disallow: "/" },
       // Bots de pesquisa/citação — permitir
-      { userAgent: "OAI-SearchBot", allow: "/" },
-      { userAgent: "ChatGPT-User", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" },
-      { userAgent: "Perplexity-User", allow: "/" },
-      { userAgent: "Claude-SearchBot", allow: "/" },
-      { userAgent: "Claude-User", allow: "/" },
-      { userAgent: "Applebot", allow: "/" },
+      { userAgent: "OAI-SearchBot", allow: "/", disallow: "/ir/" },
+      { userAgent: "ChatGPT-User", allow: "/", disallow: "/ir/" },
+      { userAgent: "PerplexityBot", allow: "/", disallow: "/ir/" },
+      { userAgent: "Perplexity-User", allow: "/", disallow: "/ir/" },
+      { userAgent: "Claude-SearchBot", allow: "/", disallow: "/ir/" },
+      { userAgent: "Claude-User", allow: "/", disallow: "/ir/" },
+      { userAgent: "Applebot", allow: "/", disallow: "/ir/" },
     ],
     sitemap: "https://goricycle.com/sitemap.xml",
   };
