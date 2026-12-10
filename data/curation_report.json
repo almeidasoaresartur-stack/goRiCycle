@@ -1,8 +1,6 @@
 {
-  "curated_at": "2026-12-09T22:05:55+00:00",
-  "alerts": [
-    "**swappie**: queda de 66% (92 → 31) — mantidos dados de ontem (scraper provavelmente partido)"
-  ],
+  "curated_at": "2026-12-10T01:08:19+00:00",
+  "alerts": [],
   "stores": {
     "iservices": {
       "hoje_bruto": 35,
@@ -14,29 +12,29 @@
       "ontem": 35
     },
     "refurbed": {
-      "hoje_bruto": 117,
+      "hoje_bruto": 123,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 117,
+      "final": 123,
       "blocked": false,
-      "ontem": 120
+      "ontem": 117
     },
     "swappie": {
-      "hoje_bruto": 31,
+      "hoje_bruto": 84,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 92,
-      "blocked": true,
+      "final": 84,
+      "blocked": false,
       "ontem": 92
     },
     "certideal": {
-      "hoje_bruto": 119,
+      "hoje_bruto": 123,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 119,
+      "final": 123,
       "blocked": false,
       "ontem": 119
     },
@@ -50,5 +48,5 @@
       "ontem": 276
     }
   },
-  "total_final": 639
+  "total_final": 641
 }
