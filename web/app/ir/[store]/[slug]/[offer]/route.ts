@@ -1,6 +1,11 @@
 import { after, type NextRequest, NextResponse } from "next/server";
 
-import { isBotUserAgent, logClick } from "@/lib/click-log";
+import {
+  hasSameOriginReferer,
+  isBotUserAgent,
+  isPrefetchRequest,
+  logClick,
+} from "@/lib/click-log";
 import { resolveOffer } from "@/lib/outbound-resolve";
 import { getListingsForProductSlug } from "@/lib/product-pages";
 
@@ -35,7 +40,18 @@ async function handle(request: NextRequest, context: RouteContext, countClick: b
 
   if (!resolved) return redirectTo(fallbackPath(slug));
 
-  if (countClick && !isBotUserAgent(request.headers.get("user-agent"))) {
+  // Só conta cliques vindos de uma página do próprio site e que não sejam prefetch.
+  // O redirect 302 para a loja é sempre o mesmo, conte ou não.
+  const shouldCount =
+    countClick &&
+    !isBotUserAgent(request.headers.get("user-agent")) &&
+    !isPrefetchRequest(request.headers) &&
+    hasSameOriginReferer(
+      request.headers,
+      request.headers.get("x-forwarded-host") ?? request.headers.get("host"),
+    );
+
+  if (shouldCount) {
     const record = {
       store: resolved.listing.storeSlug,
       product: resolved.productSlug,

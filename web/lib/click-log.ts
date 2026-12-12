@@ -22,6 +22,35 @@ export const RECENT_CLICKS_KEY = "clicks:recent";
 export const RECENT_CLICKS_MAX = 1000;
 export const DAILY_KEY_PREFIX = "clicks:";
 
+const SITE_HOSTNAMES = new Set(["goricycle.com", "www.goricycle.com"]);
+
+/**
+ * true só se o pedido trouxer um `Referer` http(s) do próprio site:
+ * o mesmo host do pedido (inclui previews *.vercel.app e localhost) ou goricycle.com / www.goricycle.com.
+ * Os cliques reais do StoreLink enviam `Referer` (referrerPolicy="same-origin").
+ * Crawlers que abrem /ir/ directamente normalmente não enviam `Referer`.
+ */
+export function hasSameOriginReferer(headers: Headers, requestHost: string | null): boolean {
+  const referer = headers.get("referer");
+  if (!referer) return false;
+  let ref: URL;
+  try {
+    ref = new URL(referer);
+  } catch {
+    return false;
+  }
+  if (ref.protocol !== "https:" && ref.protocol !== "http:") return false;
+  const refHost = ref.host.toLowerCase();
+  const ownHost = (requestHost ?? "").split(",")[0].trim().toLowerCase();
+  return (ownHost !== "" && refHost === ownHost) || SITE_HOSTNAMES.has(ref.hostname.toLowerCase());
+}
+
+/** true se o pedido for um prefetch do browser ou do Next.js. */
+export function isPrefetchRequest(headers: Headers): boolean {
+  const purpose = `${headers.get("purpose") ?? ""} ${headers.get("sec-purpose") ?? ""}`.toLowerCase();
+  return purpose.includes("prefetch") || headers.has("next-router-prefetch");
+}
+
 const BOT_UA = /bot|crawl|spider|preview|slurp|facebookexternalhit|headless|lighthouse|monitor|curl|wget|python-requests|httpclient/i;
 
 export function isBotUserAgent(userAgent: string | null | undefined): boolean {
