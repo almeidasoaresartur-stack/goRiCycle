@@ -10,6 +10,92 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "melhor-iphone-recondicionado-por-orcamento",
+    title: "Melhor iPhone recondicionado por orçamento em Portugal",
+    description:
+      "Melhor iPhone recondicionado por orçamento em Portugal: iPhone 13, 15, 15 Pro, 16, 16 Plus e 17, com preços mínimos reais e links para comparar lojas.",
+    metaTitle: "Melhor iPhone recondicionado por orçamento em Portugal",
+    publishedAt: "2026-12-13",
+    readingMinutes: 7,
+    content: `Queres um iPhone recondicionado, mas não sabes qual faz sentido para o teu orçamento? A resposta curta: **até 300 €**, o [iPhone 13 128GB recondicionado](/produto/iphone-13-128gb-recondicionado); entre **300 € e 550 €**, o [iPhone 15 128GB recondicionado](/produto/iphone-15-128gb-recondicionado) ou o [iPhone 15 Pro 128GB recondicionado](/produto/iphone-15-pro-128gb-recondicionado); entre **550 € e 750 €**, o [iPhone 16 128GB recondicionado](/produto/iphone-16-128gb-recondicionado); e **acima de 750 €**, o [iPhone 17 256GB recondicionado](/produto/iphone-17-256gb-recondicionado).
+
+Neste guia, escolhemos para cada escalão de preço o modelo que oferece mais pelo preço em Portugal, com os preços mínimos reais das lojas que comparamos no goRiCycle.
+
+## Resumo: o melhor iPhone recondicionado por orçamento
+
+| Orçamento | Escolha | Preço mínimo | Porquê |
+|---|---|---|---|
+| Até 300 € | [iPhone 13 128GB](/produto/iphone-13-128gb-recondicionado) | a partir de 267,99 € | O iPhone com melhor preço que ainda recebe o iOS 27 |
+| 300 € a 550 € | [iPhone 15 128GB](/produto/iphone-15-128gb-recondicionado) | a partir de 426,99 € | USB-C, Dynamic Island e câmara de 48 MP |
+| 300 € a 550 € | [iPhone 15 Pro 128GB](/produto/iphone-15-pro-128gb-recondicionado) | a partir de 533,99 € | Apple Intelligence, ecrã a 120 Hz e zoom 3x |
+| 300 € a 550 € | [iPhone 16e 128GB](/produto/iphone-16e-128gb-recondicionado) | a partir de 495,99 € | Chip A18 e Apple Intelligence pelo menor preço |
+| 550 € a 750 € | [iPhone 16 128GB](/produto/iphone-16-128gb-recondicionado) | a partir de 589 € | Apple Intelligence, Camera Control e melhor autonomia |
+| 550 € a 750 € | [iPhone 16 Plus 128GB](/produto/iphone-16-plus-128gb-recondicionado) | a partir de 609,99 € | Ecrã de 6,7" e mais bateria |
+| Acima de 750 € | [iPhone 17 256GB](/produto/iphone-17-256gb-recondicionado) | a partir de 775 € | 256 GB de base e ecrã ProMotion até 120 Hz |
+| Acima de 750 € | [iPhone 17 Pro 256GB](/produto/iphone-17-pro-256gb-recondicionado) | a partir de 960 € | O Pro mais recente com oferta recondicionada abaixo dos 1 000 € |
+
+*Preços mínimos de referência em dezembro de 2026, recolhidos nas lojas comparadas no goRiCycle (Certideal, iServices, Swappie, Refurbed e Callphone). Mudam todos os dias: confirma sempre o preço atual na página de cada produto.*
+
+## Até 300 €: iPhone 13 128GB
+
+O [iPhone 13 128GB recondicionado](/produto/iphone-13-128gb-recondicionado) está disponível **a partir de 267,99 €** e é a escolha mais racional abaixo dos 300 €. Tem ecrã OLED de 6,1", chip A15 Bionic, 5G e uma câmara dupla de 12 MP que continua a tirar boas fotografias no dia a dia. E ainda é compatível com o iOS 27, lançado em setembro de 2026.
+
+O que perdes face aos modelos mais recentes:
+
+- **Lightning em vez de USB-C** — vais precisar de um cabo diferente do que usas nos restantes dispositivos.
+- **Ecrã a 60 Hz** — menos fluido do que os 120 Hz dos Pro e do iPhone 17.
+- **Sem Apple Intelligence** — as funções de IA da Apple só estão disponíveis a partir do iPhone 15 Pro e do iPhone 16.
+
+Se o orçamento for ainda mais curto, o [iPhone SE (2022) recondicionado](/produto/iphone-se-2022-128gb-recondicionado) é uma alternativa compacta, mas com ecrã LCD e bateria mais pequena. Se quiseres perceber melhor até quando compensa, lê [Ainda faz sentido comprar um iPhone 13 em 2026?](/blog/iphone-13-vale-a-pena-2026).
+
+## Entre 300 € e 550 €: iPhone 15, iPhone 16e ou iPhone 15 Pro
+
+É o escalão com mais opções — e onde a escolha depende do que valorizas.
+
+**Para a maioria:** [iPhone 15 128GB recondicionado](/produto/iphone-15-128gb-recondicionado), a partir de 426,99 €. É o primeiro iPhone base com USB-C, trouxe a Dynamic Island a toda a gama e subiu a câmara principal para 48 MP. Não tem Apple Intelligence, mas, para chamadas, redes sociais, fotografia e streaming, faz praticamente tudo o que o 16 faz, por menos dinheiro. Se estás indeciso entre gerações próximas, vê também [iPhone 14 ou iPhone 15 recondicionado](/blog/iphone-14-vs-iphone-15-recondicionado).
+
+**Para quem quer Apple Intelligence sem gastar tanto:** [iPhone 16e 128GB recondicionado](/produto/iphone-16e-128gb-recondicionado), a partir de 495,99 €. Tem chip A18, USB-C, botão de Ação e uma única câmara traseira de 48 MP. É mais simples do que o iPhone 16, mas dá acesso à Apple Intelligence por menos dinheiro do que o 15 Pro.
+
+**Para quem quer um Pro:** [iPhone 15 Pro 128GB recondicionado](/produto/iphone-15-pro-128gb-recondicionado), a partir de 533,99 €. É o modelo mais antigo com Apple Intelligence e acrescenta o ecrã ProMotion a 120 Hz, a teleobjetiva com zoom ótico 3x e a estrutura em titânio. Se a fotografia ou a fluidez do ecrã contam para ti, é o melhor negócio deste escalão. A comparação com a geração seguinte está em [iPhone 15 ou iPhone 16 recondicionado](/blog/iphone-15-vs-iphone-16-recondicionado).
+
+## Entre 550 € e 750 €: iPhone 16 ou iPhone 16 Plus
+
+**iPhone 16:** [iPhone 16 128GB recondicionado](/produto/iphone-16-128gb-recondicionado), a partir de 589 €. Mantém o USB-C, a Dynamic Island e a câmara de 48 MP do 15, mas acrescenta o chip A18 com Apple Intelligence, o botão Camera Control e melhor autonomia. É a escolha certa se queres ficar com o telemóvel durante muitos anos e usar as funções de IA da Apple.
+
+**iPhone 16 Plus:** [iPhone 16 Plus 128GB recondicionado](/produto/iphone-16-plus-128gb-recondicionado), a partir de 609,99 €. Tem o mesmo equipamento que o 16, mas com ecrã de 6,7" e bateria maior. Se passas o dia longe de tomadas ou vês muitos vídeos no telemóvel, a diferença de preço face ao 16 é pequena para o que ganhas.
+
+Se preferires um modelo mais recente dentro deste orçamento, o [iPhone 17e 256GB recondicionado](/produto/iphone-17e-256gb-recondicionado) surge a partir de 598,99 €, com 256 GB de base.
+
+## Acima de 750 €: iPhone 17 ou iPhone 17 Pro
+
+**iPhone 17:** [iPhone 17 256GB recondicionado](/produto/iphone-17-256gb-recondicionado), a partir de 775 €. O iPhone 17 começa nos 256 GB — o dobro do armazenamento de base do modelo anterior — e é o primeiro iPhone base com ecrã ProMotion até 120 Hz, além de trazer o chip A19 e Apple Intelligence. Para quem quer o modelo base mais atual sem pagar o preço de um novo, é a escolha deste escalão.
+
+**iPhone 17 Pro:** [iPhone 17 Pro 256GB recondicionado](/produto/iphone-17-pro-256gb-recondicionado), a partir de 960 €. Para quem quer câmara e desempenho de topo. Se o orçamento ficar entre os dois, compara também o [iPhone 16 Pro 128GB recondicionado](/produto/iphone-16-pro-128gb-recondicionado) e o [iPhone 15 Pro Max 256GB recondicionado](/produto/iphone-15-pro-max-256gb-recondicionado), que por vezes ficam abaixo do preço do 17.
+
+## Antes de comprar: checklist rápida
+
+- **Grau estético.** "Excelente", "Muito Bom" ou "Correto" descrevem o aspeto, não o funcionamento — e cada loja usa nomes diferentes. Vê o que significa cada grau no artigo sobre [os graus de estado dos recondicionados](/blog/graus-estado-recondicionados-comparacao-lojas).
+- **Bateria.** Verifica a percentagem de saúde da bateria e confirma quanto tempo a loja a cobre: nalgumas lojas, a garantia da bateria é mais curta do que a do aparelho. Explicámos isto em [Bateria: a garantia mais curta do recondicionado](/blog/garantia-bateria-recondicionados-comparacao-lojas).
+- **Garantia e devolução.** Os prazos variam entre lojas. Reunimos as condições em [As 5 lojas que comparamos no goRiCycle](/blog/comparacao-lojas-certideal-iservices-swappie-refurbed-callphone).
+- **Preço entre lojas.** Para o mesmo iPhone, a diferença entre a loja mais barata e a mais cara pode ser de dezenas de euros, e o grau ou a bateria nem sempre são iguais. É para isso que serve o comparador do goRiCycle.
+
+## Perguntas frequentes
+
+**Qual é o melhor iPhone recondicionado até 300 € em Portugal?**
+O iPhone 13 128GB, a partir de 267,99 € em dezembro de 2026. É o modelo com melhor equilíbrio entre preço, desempenho e suporte de software neste escalão.
+
+**Qual é o iPhone recondicionado mais barato com Apple Intelligence?**
+Neste momento, o iPhone 16e 128GB, a partir de 495,99 €, seguido de perto pelo iPhone 15 Pro 128GB, a partir de 533,99 €. O iPhone 15 base não tem Apple Intelligence.
+
+**Vale a pena comprar um iPhone 13 recondicionado em 2026?**
+Sim, se o orçamento for até 300 € e não precisares de USB-C nem de Apple Intelligence. O iPhone 13 ainda recebe o iOS 27. Se queres ficar com o telemóvel durante muitos anos, um iPhone 15 ou mais recente dá mais margem.
+
+**Os preços deste guia estão atualizados?**
+São preços mínimos de referência de dezembro de 2026. Os preços dos recondicionados mudam todos os dias consoante a loja, o grau e o stock, por isso confirma sempre o valor atual nas páginas de produto do goRiCycle.
+
+Para veres todos os modelos lado a lado, explora os [iPhones e outros produtos Apple recondicionados](/marca/apple) ou [todos os smartphones recondicionados](/smartphones).`,
+  },
+  {
     slug: "iphone-14-vs-iphone-15-recondicionado",
     title: "iPhone 14 ou iPhone 15 recondicionado — qual escolher em 2026?",
     description:
