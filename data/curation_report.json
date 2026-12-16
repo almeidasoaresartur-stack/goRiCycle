@@ -1,52 +1,52 @@
 {
-  "curated_at": "2026-12-15T02:44:42+00:00",
+  "curated_at": "2026-12-16T03:21:08+00:00",
   "alerts": [],
   "stores": {
     "iservices": {
-      "hoje_bruto": 34,
+      "hoje_bruto": 33,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 34,
+      "final": 33,
       "blocked": false,
       "ontem": 34
     },
     "refurbed": {
-      "hoje_bruto": 120,
+      "hoje_bruto": 123,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 120,
+      "final": 123,
       "blocked": false,
       "ontem": 120
     },
     "swappie": {
-      "hoje_bruto": 90,
+      "hoje_bruto": 84,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 90,
+      "final": 84,
       "blocked": false,
-      "ontem": 87
+      "ontem": 90
     },
     "certideal": {
-      "hoje_bruto": 143,
+      "hoje_bruto": 124,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 143,
+      "final": 124,
       "blocked": false,
-      "ontem": 134
+      "ontem": 143
     },
     "callphone": {
-      "hoje_bruto": 276,
+      "hoje_bruto": 280,
       "removidos_invalidos": 0,
       "removidos_outlier_estatistico": 0,
       "removidos_duplicados": 0,
-      "final": 276,
+      "final": 280,
       "blocked": false,
       "ontem": 276
     }
   },
-  "total_final": 663
+  "total_final": 644
 }

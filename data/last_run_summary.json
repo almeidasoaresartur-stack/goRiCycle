@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-15T02:04:08.955108+00:00",
+  "run_at": "2026-12-16T02:27:19.856278+00:00",
   "mode": "incremental",
   "categories": [
     "iphones",
@@ -10,54 +10,62 @@
   ],
   "sources": {
     "callphone": {
-      "total": 1541,
+      "total": 1565,
       "by_category": {
-        "ipads": 2,
-        "iphones": 1539
+        "iphones": 1563,
+        "ipads": 2
       },
       "errors": 0,
-      "unavailable": 1496
+      "unavailable": 1521
     },
     "iservices": {
-      "total": 3,
+      "total": 0,
       "by_category": {
-        "iphones": 2,
-        "ipads": 1,
+        "iphones": 0,
+        "ipads": 0,
         "tablets": 0,
         "samsung_phones": 0,
         "google_phones": 0
       },
       "errors": 0,
-      "removed_out_of_stock": 3,
+      "removed_out_of_stock": 1,
       "skipped_unavailable": 0
     },
     "refurbed": {
-      "total": 0,
-      "by_category": {},
-      "errors": 1,
-      "fatal_error": "Page.wait_for_selector: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator(\".product-list-container\") to be visible\n"
+      "total": 123,
+      "by_category": {
+        "iphones": 47,
+        "ipads": 29,
+        "tablets": 37,
+        "samsung_phones": 7,
+        "google_phones": 3
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "removed_out_of_stock": 0,
+      "dedup_removed": 11
     },
     "swappie": {
-      "total": 90,
+      "total": 84,
       "by_category": {
-        "iphones": 61,
-        "ipads": 29
+        "iphones": 59,
+        "ipads": 25
       },
       "errors": 0,
       "removed_out_of_stock": 0
     },
     "certideal": {
-      "total": 149,
+      "total": 124,
       "by_category": {
-        "iphones": 114,
+        "iphones": 109,
         "ipads": 3,
-        "samsung_phones": 32
+        "samsung_phones": 12
       },
       "errors": 0,
       "removed_out_of_stock": 0
     }
   },
-  "grand_total": 1783,
+  "grand_total": 1896,
   "affiliate_revenue_estimate": {
     "iservices": {
       "commission_pct": null,

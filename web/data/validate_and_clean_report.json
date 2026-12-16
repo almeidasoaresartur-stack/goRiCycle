@@ -1,11 +1,11 @@
 {
-  "validated_at": "2026-12-15T02:44:41.854984+00:00",
+  "validated_at": "2026-12-16T03:21:07.955542+00:00",
   "dry_run": false,
   "check_live": false,
   "sources": {
     "iservices": {
-      "total": 34,
-      "kept": 34,
+      "total": 33,
+      "kept": 33,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
@@ -16,8 +16,8 @@
       "live_removal_aborted": false
     },
     "refurbed": {
-      "total": 120,
-      "kept": 120,
+      "total": 123,
+      "kept": 123,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
@@ -28,8 +28,8 @@
       "live_removal_aborted": false
     },
     "swappie": {
-      "total": 90,
-      "kept": 90,
+      "total": 84,
+      "kept": 84,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
@@ -40,8 +40,8 @@
       "live_removal_aborted": false
     },
     "certideal": {
-      "total": 149,
-      "kept": 149,
+      "total": 124,
+      "kept": 124,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
@@ -52,8 +52,8 @@
       "live_removal_aborted": false
     },
     "callphone": {
-      "total": 1541,
-      "kept": 1541,
+      "total": 1565,
+      "kept": 1565,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
@@ -65,8 +65,8 @@
     }
   },
   "summary": {
-    "total": 1934,
-    "kept": 1934,
+    "total": 1929,
+    "kept": 1929,
     "removed": 0
   }
 }
