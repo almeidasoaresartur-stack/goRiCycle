@@ -7,8 +7,8 @@
     "samsung_phones",
     "google_phones"
   ],
-  "scraped_at": "2026-12-17T13:23:15.107532+00:00",
-  "total_products": 36,
+  "scraped_at": "2026-12-18T12:58:18.150777+00:00",
+  "total_products": 35,
   "products": [
     {
       "source": "iservices",
@@ -706,27 +706,6 @@
     {
       "source": "iservices",
       "scraped_at": "2026-12-17T13:23:15.107532+00:00",
-      "product_id": "iservices_757-iphone-11-pro-max_bom",
-      "category": "iphones",
-      "brand": "Apple",
-      "model": "iPhone 11 Pro Max",
-      "storage": null,
-      "color": null,
-      "grade": "Bom",
-      "price": 287.0,
-      "original_price": null,
-      "currency": "EUR",
-      "warranty_months": 36,
-      "url": "https://iservices.pt/produto/757-iphone-11-pro-max",
-      "image_url": "https://r.iservices.pt/common/online_products/iphone-11-pro-max-1785509405.jpg",
-      "source_page": "https://iservices.pt/produto/772-iphone-11-pro",
-      "is_available": true,
-      "affiliate_enabled": false,
-      "affiliate_network": null
-    },
-    {
-      "source": "iservices",
-      "scraped_at": "2026-12-17T13:23:15.107532+00:00",
       "product_id": "iservices_1407-ipad-102-2021-9a-geracao_bom",
       "category": "ipads",
       "brand": "Apple",
@@ -767,6 +746,6 @@
       "affiliate_network": null
     }
   ],
-  "validated_at": "2026-12-17T14:18:43.281144+00:00",
-  "merged_at": "2026-12-17T14:18:43.448928+00:00"
+  "validated_at": "2026-12-18T13:55:50.712881+00:00",
+  "merged_at": "2026-12-18T13:55:50.959681+00:00"
 }
