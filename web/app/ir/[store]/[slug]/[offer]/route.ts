@@ -4,7 +4,10 @@ import {
   hasSameOriginReferer,
   isBotUserAgent,
   isPrefetchRequest,
+  isUserNavigation,
   logClick,
+  visitorHash,
+  clientIp,
 } from "@/lib/click-log";
 import { resolveOffer } from "@/lib/outbound-resolve";
 import { getListingsForProductSlug } from "@/lib/product-pages";
@@ -40,12 +43,14 @@ async function handle(request: NextRequest, context: RouteContext, countClick: b
 
   if (!resolved) return redirectTo(fallbackPath(slug));
 
-  // Só conta cliques vindos de uma página do próprio site e que não sejam prefetch.
+  // Só conta cliques humanos: página do próprio site, sem prefetch, navegação com gesto
+  // do utilizador (Fetch Metadata) e no máximo 1 por visitante a cada 2 s (anti-rajada).
   // O redirect 302 para a loja é sempre o mesmo, conte ou não.
   const shouldCount =
     countClick &&
     !isBotUserAgent(request.headers.get("user-agent")) &&
     !isPrefetchRequest(request.headers) &&
+    isUserNavigation(request.headers) &&
     hasSameOriginReferer(
       request.headers,
       request.headers.get("x-forwarded-host") ?? request.headers.get("host"),
@@ -60,7 +65,9 @@ async function handle(request: NextRequest, context: RouteContext, countClick: b
       ts: new Date().toISOString(),
     };
     // Depois da resposta: o registo nunca atrasa nem bloqueia o redirect.
-    after(() => logClick(record));
+    const ip = clientIp(request.headers);
+    const ua = request.headers.get("user-agent");
+    after(async () => logClick(record, ip ? await visitorHash(ip, ua) : null));
   }
 
   return redirectTo(resolved.href);
