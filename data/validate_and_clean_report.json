@@ -1,5 +1,5 @@
 {
-  "validated_at": "2026-12-18T13:55:50.687493+00:00",
+  "validated_at": "2026-12-19T13:19:30.410207+00:00",
   "dry_run": false,
   "check_live": false,
   "sources": {
@@ -16,8 +16,8 @@
       "live_removal_aborted": false
     },
     "refurbed": {
-      "total": 119,
-      "kept": 119,
+      "total": 121,
+      "kept": 121,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
@@ -28,8 +28,8 @@
       "live_removal_aborted": false
     },
     "swappie": {
-      "total": 93,
-      "kept": 93,
+      "total": 86,
+      "kept": 86,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
@@ -65,8 +65,8 @@
     }
   },
   "summary": {
-    "total": 1954,
-    "kept": 1954,
+    "total": 1949,
+    "kept": 1949,
     "removed": 0
   }
 }
