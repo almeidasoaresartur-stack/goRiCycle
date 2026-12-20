@@ -126,6 +126,33 @@ export function SiteFooter({
               <span className="hidden text-slate-300 sm:inline" aria-hidden>
                 ·
               </span>
+              <Link
+                href="/privacidade"
+                className="font-medium text-slate-600 transition hover:text-emerald-600"
+              >
+                Privacidade
+              </Link>
+              <span className="hidden text-slate-300 sm:inline" aria-hidden>
+                ·
+              </span>
+              <Link
+                href="/sobre"
+                className="font-medium text-slate-600 transition hover:text-emerald-600"
+              >
+                Sobre
+              </Link>
+              <span className="hidden text-slate-300 sm:inline" aria-hidden>
+                ·
+              </span>
+              <Link
+                href="/contacto"
+                className="font-medium text-slate-600 transition hover:text-emerald-600"
+              >
+                Contacto
+              </Link>
+              <span className="hidden text-slate-300 sm:inline" aria-hidden>
+                ·
+              </span>
               <a
                 href="mailto:contact@goricycle.com"
                 className="inline-flex items-center gap-1.5 font-medium text-slate-600 transition hover:text-emerald-600"

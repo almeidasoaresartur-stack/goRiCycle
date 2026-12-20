@@ -18,7 +18,7 @@ export function CookieConsent() {
     <div className="fixed bottom-0 z-50 flex w-full items-center justify-between bg-gray-900 p-3 text-sm text-white">
       <span>
         Usamos cookies para melhorar a experiência.{" "}
-        <Link href="/termos" className="underline">
+        <Link href="/privacidade" className="underline">
           Saber mais
         </Link>
       </span>

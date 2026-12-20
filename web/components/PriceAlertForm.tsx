@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import { Bell } from "lucide-react";
@@ -118,6 +119,12 @@ export function PriceAlertForm({
         </form>
 
         <ValidationError errors={state.errors} className="mt-2 text-xs text-red-600" />
+        <p className="mt-2 text-[11px] leading-snug text-slate-500">
+          Usamos o teu e-mail só para este alerta.{" "}
+          <Link href="/privacidade" className="underline underline-offset-2 hover:text-emerald-700">
+            Privacidade
+          </Link>
+        </p>
       </div>
     </div>
   );
