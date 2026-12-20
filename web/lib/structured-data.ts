@@ -38,11 +38,14 @@ export function buildWebSiteJsonLd() {
   };
 }
 
+const REFURBISHED_CONDITION = "https://schema.org/RefurbishedCondition";
+
 function buildOfferJsonLd(listing: ProductListing) {
   return {
     "@type": "Offer",
     price: listing.price.toFixed(2),
     priceCurrency: "EUR",
+    itemCondition: REFURBISHED_CONDITION,
     availability:
       listing.isAvailable === false
         ? "https://schema.org/OutOfStock"
@@ -68,17 +71,34 @@ export function buildProductJsonLd(params: {
   brand: string | null;
 }) {
   const offers = params.listings.map(buildOfferJsonLd);
+  const prices = params.listings.map((listing) => listing.price);
+  const allAvailable = params.listings.every((listing) => listing.isAvailable !== false);
+
+  const aggregateOffer = {
+    "@type": "AggregateOffer",
+    priceCurrency: "EUR",
+    lowPrice: Math.min(...prices).toFixed(2),
+    highPrice: Math.max(...prices).toFixed(2),
+    offerCount: offers.length,
+    itemCondition: REFURBISHED_CONDITION,
+    availability: allAvailable
+      ? "https://schema.org/InStock"
+      : "https://schema.org/LimitedAvailability",
+    offers,
+  };
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: params.productName,
     image: [absoluteMediaUrl(params.imageUrl)],
+    itemCondition: REFURBISHED_CONDITION,
     brand: {
       "@type": "Brand",
       name: params.brand ?? "Desconhecida",
     },
-    offers: offers.length === 1 ? offers[0] : offers,
+    // Sem gtin/gtin13: o catálogo atual não tem EAN. Não inventar.
+    offers: offers.length ? aggregateOffer : undefined,
   };
 }
 
