@@ -9,7 +9,7 @@ import {
 } from "./product-pages";
 import { canonicalPath } from "./seo";
 
-export const HUB_PRODUCT_LIMIT = 48;
+export const IPHONE_HUB_PATH = "/iphone-recondicionado";
 
 export const BRAND_HUB_SLUGS = ["apple", "samsung"] as const;
 export type BrandHubSlug = (typeof BRAND_HUB_SLUGS)[number];
@@ -211,8 +211,8 @@ function listingMatchesHub(listing: ProductListing, hub: HubConfig): boolean {
   return true;
 }
 
-/** Indexable model+storage slugs for a hub, cheapest first, capped for the grid. */
-export function getHubCatalog(hub: HubConfig, limit = HUB_PRODUCT_LIMIT): HubCatalog {
+/** Indexable model+storage slugs for a hub, cheapest first (all models by default). */
+export function getHubCatalog(hub: HubConfig, limit?: number): HubCatalog {
   const listings = loadAllProducts().filter((listing) => listing.isAvailable !== false);
   const indexation = buildProductSlugIndexationMap(listings);
   const grouped = new Map<string, ProductListing[]>();
@@ -251,7 +251,7 @@ export function getHubCatalog(hub: HubConfig, limit = HUB_PRODUCT_LIMIT): HubCat
   allProducts.sort((a, b) => a.price - b.price || a.slug.localeCompare(b.slug));
 
   return {
-    products: allProducts.slice(0, limit),
+    products: typeof limit === "number" ? allProducts.slice(0, limit) : allProducts,
     totalModels: allProducts.length,
     totalOffers: allProducts.reduce((sum, product) => sum + product.offerCount, 0),
   };
@@ -311,4 +311,184 @@ export function getSitemapHubEntries(): { url: string; priority: number }[] {
     url: canonicalPath(hub.path),
     priority: hub.sitemapPriority,
   }));
+}
+
+export type IPhoneGenerationGroup = {
+  id: string;
+  label: string;
+  shortLabel: string;
+  minPrice: number;
+  modelCount: number;
+  offerCount: number;
+  products: HubProduct[];
+};
+
+export type IPhoneHubCatalog = {
+  groups: IPhoneGenerationGroup[];
+  allProducts: HubProduct[];
+  totalModels: number;
+  totalOffers: number;
+  minPrice: number | null;
+  storeCount: number;
+};
+
+type GenerationMeta = {
+  id: string;
+  label: string;
+  shortLabel: string;
+  order: number;
+};
+
+function classifyIPhoneGeneration(model: string): GenerationMeta {
+  const m = model.toLowerCase();
+  if (/\biphone\s*18\b/.test(m)) {
+    return { id: "iphone-18", label: "iPhone 18", shortLabel: "Série 18", order: 1 };
+  }
+  if (/\biphone\s*17(?:e)?\b/.test(m)) {
+    return { id: "iphone-17", label: "iPhone 17", shortLabel: "Série 17", order: 2 };
+  }
+  if (/\biphone\s*air\b/.test(m)) {
+    return { id: "iphone-air", label: "iPhone Air", shortLabel: "Air", order: 3 };
+  }
+  if (/\biphone\s*16(?:e)?\b/.test(m)) {
+    return { id: "iphone-16", label: "iPhone 16", shortLabel: "Série 16", order: 4 };
+  }
+  if (/\biphone\s*15\b/.test(m)) {
+    return { id: "iphone-15", label: "iPhone 15", shortLabel: "Série 15", order: 5 };
+  }
+  if (/\biphone\s*14\b/.test(m)) {
+    return { id: "iphone-14", label: "iPhone 14", shortLabel: "Série 14", order: 6 };
+  }
+  if (/\biphone\s*13\b/.test(m)) {
+    return { id: "iphone-13", label: "iPhone 13", shortLabel: "Série 13", order: 7 };
+  }
+  if (/\biphone\s*12\b/.test(m)) {
+    return { id: "iphone-12", label: "iPhone 12", shortLabel: "Série 12", order: 8 };
+  }
+  if (/\biphone\s*11\b/.test(m)) {
+    return { id: "iphone-11", label: "iPhone 11", shortLabel: "Série 11", order: 9 };
+  }
+  if (/\biphone\s*se\b/.test(m)) {
+    return { id: "iphone-se", label: "iPhone SE", shortLabel: "SE", order: 10 };
+  }
+  return {
+    id: "iphone-anteriores",
+    label: "iPhone X, XS, XR e anteriores",
+    shortLabel: "Anteriores",
+    order: 11,
+  };
+}
+
+/** Todos os iPhones indexáveis agrupados por geração (da mais recente para a mais antiga). */
+export function getIPhoneHubCatalog(): IPhoneHubCatalog {
+  const listings = loadAllProducts().filter((listing) => listing.isAvailable !== false);
+  const indexation = buildProductSlugIndexationMap(listings);
+  const grouped = new Map<string, ProductListing[]>();
+  const stores = new Set<string>();
+
+  for (const listing of listings) {
+    const slug = listingProductSlug(listing);
+    if (!indexation.get(slug)?.indexable) continue;
+    const brand = resolveProductBrand(listing)?.toLowerCase();
+    if (brand !== "apple" || listing.tech !== "smartphones") continue;
+    if (!/iphone/i.test(listing.model)) continue;
+
+    stores.add(listing.storeSlug);
+    const group = grouped.get(slug);
+    if (group) group.push(listing);
+    else grouped.set(slug, [listing]);
+  }
+
+  const allProducts: HubProduct[] = [];
+  const byGen = new Map<string, { meta: GenerationMeta; products: HubProduct[] }>();
+
+  for (const [slug, group] of grouped) {
+    group.sort((a, b) => a.price - b.price);
+    const best = group[0];
+    if (!best) continue;
+
+    const product: HubProduct = {
+      slug,
+      href: `/produto/${slug}`,
+      name: formatProductPageName(best.model, best.storage),
+      price: best.price,
+      brand: resolveProductBrand(best),
+      tech: best.tech,
+      model: best.model,
+      storage: best.storage,
+      imageUrl: best.imageUrl,
+      storeCount: new Set(group.map((item) => item.storeSlug)).size,
+      offerCount: group.length,
+    };
+
+    allProducts.push(product);
+    const meta = classifyIPhoneGeneration(best.model);
+    const entry = byGen.get(meta.id);
+    if (entry) entry.products.push(product);
+    else byGen.set(meta.id, { meta, products: [product] });
+  }
+
+  const groups: IPhoneGenerationGroup[] = Array.from(byGen.values())
+    .sort((a, b) => a.meta.order - b.meta.order)
+    .map(({ meta, products }) => {
+      products.sort((a, b) => a.price - b.price || a.slug.localeCompare(b.slug));
+      return {
+        id: meta.id,
+        label: meta.label,
+        shortLabel: meta.shortLabel,
+        minPrice: products[0]?.price ?? 0,
+        modelCount: products.length,
+        offerCount: products.reduce((sum, item) => sum + item.offerCount, 0),
+        products,
+      };
+    });
+
+  const orderedProducts = groups.flatMap((group) => group.products);
+  const prices = orderedProducts.map((item) => item.price);
+
+  return {
+    groups,
+    allProducts: orderedProducts,
+    totalModels: orderedProducts.length,
+    totalOffers: orderedProducts.reduce((sum, item) => sum + item.offerCount, 0),
+    minPrice: prices.length ? Math.min(...prices) : null,
+    storeCount: stores.size,
+  };
+}
+
+const POPULAR_IPHONE_PRIORITY_SLUGS = [
+  "iphone-17-256gb-recondicionado",
+  "iphone-17-pro-256gb-recondicionado",
+  "iphone-16-128gb-recondicionado",
+  "iphone-16-pro-128gb-recondicionado",
+  "iphone-15-128gb-recondicionado",
+  "iphone-15-pro-128gb-recondicionado",
+  "iphone-14-128gb-recondicionado",
+  "iphone-13-128gb-recondicionado",
+];
+
+/** Seleção dinâmica dos iPhones mais procurados existentes no catálogo indexável (sem slugs partidos). */
+export function getPopularIPhonesForHome(limit = 8): HubProduct[] {
+  const catalog = getIPhoneHubCatalog();
+  const bySlug = new Map(catalog.allProducts.map((product) => [product.slug, product]));
+  const picked: HubProduct[] = [];
+  const seen = new Set<string>();
+
+  for (const slug of POPULAR_IPHONE_PRIORITY_SLUGS) {
+    const product = bySlug.get(slug);
+    if (product && !seen.has(product.slug)) {
+      picked.push(product);
+      seen.add(product.slug);
+    }
+    if (picked.length >= limit) return picked;
+  }
+
+  for (const product of catalog.allProducts) {
+    if (seen.has(product.slug)) continue;
+    picked.push(product);
+    seen.add(product.slug);
+    if (picked.length >= limit) break;
+  }
+
+  return picked;
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { ProductCardImage } from "@/components/ProductCardImage";
 import type { HubCatalog, HubConfig } from "@/lib/hubs";
-import { formatModelosOfertas, HUB_PRODUCT_LIMIT } from "@/lib/hubs";
+import { formatModelosOfertas } from "@/lib/hubs";
 import { productImageAlt } from "@/lib/product-display";
 import { getProductImage, techToImageCategory } from "@/lib/productImages";
 
@@ -61,7 +61,7 @@ export function HubProductGrid({ hub, catalog }: HubProductGridProps) {
             return (
               <li key={product.slug}>
                 <article className="h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
-                  <a href={product.href} className="flex h-full flex-col">
+                  <Link href={product.href} className="flex h-full flex-col">
                     <ProductCardImage
                       src={imageUrl}
                       fallbackSrc={getProductImage("", techToImageCategory(product.tech))}
@@ -87,7 +87,7 @@ export function HubProductGrid({ hub, catalog }: HubProductGridProps) {
                         {formatPrice(product.price)}
                       </p>
                     </div>
-                  </a>
+                  </Link>
                 </article>
               </li>
             );
@@ -97,7 +97,7 @@ export function HubProductGrid({ hub, catalog }: HubProductGridProps) {
 
       {showingSubset ? (
         <p className="mt-6 text-center text-sm text-slate-500">
-          A mostrar {HUB_PRODUCT_LIMIT} de {totalModels.toLocaleString("pt-PT")} modelos.{" "}
+          A mostrar {products.length.toLocaleString("pt-PT")} de {totalModels.toLocaleString("pt-PT")} modelos.{" "}
           <Link href={hub.marketplaceHref} className="font-medium text-emerald-700 hover:underline">
             Ver o catálogo completo no comparador
           </Link>

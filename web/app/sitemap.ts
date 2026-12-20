@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { BLOG_POSTS } from "@/lib/blog";
-import { getSitemapHubEntries } from "@/lib/hubs";
+import { getSitemapHubEntries, IPHONE_HUB_PATH } from "@/lib/hubs";
 import { getIndexableProductSlugs } from "@/lib/product-pages";
 import { SITE_URL } from "@/lib/seo";
 
@@ -39,6 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 1,
+    },
+    {
+      url: `${SITE_URL}${IPHONE_HUB_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
     },
     ...hubs,
     {
