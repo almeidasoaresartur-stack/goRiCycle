@@ -1,7 +1,7 @@
 {
-  "validated_at": "2026-12-19T13:19:30.410207+00:00",
+  "validated_at": "2026-12-20T10:19:19.588426+00:00",
   "dry_run": false,
-  "check_live": false,
+  "check_live": true,
   "sources": {
     "iservices": {
       "total": 35,
@@ -9,47 +9,47 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 35,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "refurbed": {
-      "total": 121,
-      "kept": 121,
+      "total": 117,
+      "kept": 117,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 117,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "swappie": {
-      "total": 86,
-      "kept": 86,
+      "total": 77,
+      "kept": 77,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
+      "live_checked": 77,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "certideal": {
-      "total": 142,
-      "kept": 142,
+      "total": 139,
+      "kept": 139,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
-      "live_failed": 0,
+      "live_checked": 139,
+      "live_failed": 139,
       "inconclusive": {},
       "live_check_stopped": false,
-      "live_removal_aborted": false
+      "live_removal_aborted": true
     },
     "callphone": {
       "total": 1565,
@@ -57,16 +57,18 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 0,
-      "live_failed": 0,
-      "inconclusive": {},
-      "live_check_stopped": false,
+      "live_checked": 69,
+      "live_failed": 14,
+      "inconclusive": {
+        "Inconclusivo: HTTP 429 (bloqueio/limite)": 14
+      },
+      "live_check_stopped": true,
       "live_removal_aborted": false
     }
   },
   "summary": {
-    "total": 1949,
-    "kept": 1949,
+    "total": 1933,
+    "kept": 1933,
     "removed": 0
   }
 }
