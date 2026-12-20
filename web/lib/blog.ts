@@ -19,7 +19,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readingMinutes: 7,
     content: `Queres um iPhone recondicionado, mas não sabes qual faz sentido para o teu orçamento? A resposta curta: **até 300 €**, o [iPhone 13 128GB recondicionado](/produto/iphone-13-128gb-recondicionado); entre **300 € e 550 €**, o [iPhone 15 128GB recondicionado](/produto/iphone-15-128gb-recondicionado) ou o [iPhone 15 Pro 128GB recondicionado](/produto/iphone-15-pro-128gb-recondicionado); entre **550 € e 750 €**, o [iPhone 16 128GB recondicionado](/produto/iphone-16-128gb-recondicionado); e **acima de 750 €**, o [iPhone 17 256GB recondicionado](/produto/iphone-17-256gb-recondicionado).
 
-Neste guia, escolhemos para cada escalão de preço o modelo que oferece mais pelo preço em Portugal, com os preços mínimos reais das lojas que comparamos no goRiCycle.
+Neste guia, escolhemos para cada escalão de preço o modelo que oferece mais pelo preço em Portugal, com os preços mínimos reais das lojas que comparamos no goRiCycle. Se preferires ver todos os modelos disponíveis lado a lado por geração, consulta o nosso hub de [iPhone recondicionado em Portugal](/iphone-recondicionado).
 
 ## Resumo: o melhor iPhone recondicionado por orçamento
 

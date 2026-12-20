@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HubProductGrid } from "@/components/HubProductGrid";
@@ -10,6 +11,7 @@ import {
   getHub,
   getHubCatalog,
   getRelatedBlogPosts,
+  IPHONE_HUB_PATH,
   type HubId,
 } from "@/lib/hubs";
 import { getCatalogStats } from "@/lib/products";
@@ -81,6 +83,26 @@ export function HubPage({ hubId }: HubPageProps) {
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
           </div>
+
+          {hubId === "smartphones" || hubId === "apple" ? (
+            <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-900">
+                  Procuras especificamente um iPhone recondicionado?
+                </p>
+                <p className="mt-1 text-sm text-slate-600">
+                  Explora todos os modelos de iPhone disponíveis em Portugal, organizados por geração
+                  com preços mínimos atualizados.
+                </p>
+              </div>
+              <Link
+                href={IPHONE_HUB_PATH}
+                className="inline-flex shrink-0 items-center justify-center rounded-xl bg-emerald-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-950"
+              >
+                Ver iPhone recondicionado →
+              </Link>
+            </div>
+          ) : null}
 
           <HubProductGrid hub={hub} catalog={catalog} />
           <RelatedBlogPosts posts={posts} />
