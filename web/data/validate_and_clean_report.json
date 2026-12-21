@@ -1,7 +1,7 @@
 {
-  "validated_at": "2026-12-20T10:19:19.588426+00:00",
+  "validated_at": "2026-12-21T16:42:10.441082+00:00",
   "dry_run": false,
-  "check_live": true,
+  "check_live": false,
   "sources": {
     "iservices": {
       "total": 35,
@@ -9,7 +9,7 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 35,
+      "live_checked": 0,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
@@ -21,35 +21,35 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 117,
+      "live_checked": 0,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "swappie": {
-      "total": 77,
-      "kept": 77,
+      "total": 88,
+      "kept": 88,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 77,
+      "live_checked": 0,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "certideal": {
-      "total": 139,
-      "kept": 139,
+      "total": 134,
+      "kept": 134,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 139,
-      "live_failed": 139,
+      "live_checked": 0,
+      "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
-      "live_removal_aborted": true
+      "live_removal_aborted": false
     },
     "callphone": {
       "total": 1565,
@@ -57,18 +57,16 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 69,
-      "live_failed": 14,
-      "inconclusive": {
-        "Inconclusivo: HTTP 429 (bloqueio/limite)": 14
-      },
-      "live_check_stopped": true,
+      "live_checked": 0,
+      "live_failed": 0,
+      "inconclusive": {},
+      "live_check_stopped": false,
       "live_removal_aborted": false
     }
   },
   "summary": {
-    "total": 1933,
-    "kept": 1933,
+    "total": 1939,
+    "kept": 1939,
     "removed": 0
   }
 }
