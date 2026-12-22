@@ -1,11 +1,11 @@
 {
-  "merged_at": "2026-12-21T16:42:10.696633+00:00",
+  "merged_at": "2026-12-22T15:08:53.076391+00:00",
   "dry_run": false,
   "per_source": [
     {
       "source": "iservices",
-      "total": 35,
-      "kept": 35,
+      "total": 34,
+      "kept": 34,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -14,8 +14,8 @@
     },
     {
       "source": "refurbed",
-      "total": 117,
-      "kept": 117,
+      "total": 119,
+      "kept": 119,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -24,8 +24,8 @@
     },
     {
       "source": "swappie",
-      "total": 88,
-      "kept": 88,
+      "total": 92,
+      "kept": 92,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -35,9 +35,9 @@
     {
       "source": "certideal",
       "total": 134,
-      "kept": 130,
+      "kept": 131,
       "removed": 0,
-      "removed_by_relevance": 4,
+      "removed_by_relevance": 3,
       "corrections_applied": 0,
       "marked_unavailable": 0,
       "dropped_unavailable": 0
@@ -54,9 +54,9 @@
     }
   ],
   "combined": {
-    "total_unique": 650,
+    "total_unique": 656,
     "removed_on_merge": 0,
-    "removed_by_relevance": 5,
+    "removed_by_relevance": 4,
     "corrections_applied": 0,
     "marked_unavailable": 0,
     "dropped_unavailable": 0
