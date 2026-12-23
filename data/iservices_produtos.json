@@ -7,8 +7,8 @@
     "samsung_phones",
     "google_phones"
   ],
-  "scraped_at": "2026-12-22T14:17:39.823063+00:00",
-  "total_products": 34,
+  "scraped_at": "2026-12-23T13:59:54.485412+00:00",
+  "total_products": 35,
   "products": [
     {
       "source": "iservices",
@@ -723,8 +723,29 @@
       "is_available": true,
       "affiliate_enabled": false,
       "affiliate_network": null
+    },
+    {
+      "source": "iservices",
+      "scraped_at": "2026-12-23T13:59:54.485412+00:00",
+      "product_id": "iservices_1425-ipad-air-2020-4a-geracao_bom",
+      "category": "ipads",
+      "brand": "Apple",
+      "model": "iPad Air 2020 (4ª Geração)",
+      "storage": null,
+      "color": null,
+      "grade": "Bom",
+      "price": 349.0,
+      "original_price": null,
+      "currency": "EUR",
+      "warranty_months": 36,
+      "url": "https://iservices.pt/produto/1425-ipad-air-2020-4a-geracao",
+      "image_url": "https://r.iservices.pt/common/online_products/ipad-air-2020-4th-generation.png",
+      "source_page": "https://iservices.pt/produto/1918-ipad-pro-11-2022-4a-geracao",
+      "is_available": true,
+      "affiliate_enabled": false,
+      "affiliate_network": null
     }
   ],
-  "validated_at": "2026-12-22T15:08:52.764441+00:00",
-  "merged_at": "2026-12-22T15:08:53.010016+00:00"
+  "validated_at": "2026-12-23T14:57:36.036897+00:00",
+  "merged_at": "2026-12-23T14:57:36.194923+00:00"
 }
