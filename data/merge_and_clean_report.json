@@ -1,5 +1,5 @@
 {
-  "merged_at": "2026-12-24T14:56:40.005747+00:00",
+  "merged_at": "2026-12-25T14:44:05.931885+00:00",
   "dry_run": false,
   "per_source": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "source": "swappie",
-      "total": 94,
-      "kept": 94,
+      "total": 88,
+      "kept": 88,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -54,7 +54,7 @@
     }
   ],
   "combined": {
-    "total_unique": 660,
+    "total_unique": 654,
     "removed_on_merge": 0,
     "removed_by_relevance": 3,
     "corrections_applied": 0,
