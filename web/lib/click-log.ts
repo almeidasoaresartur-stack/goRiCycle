@@ -6,7 +6,7 @@
  *   UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN
  * Se faltarem, o registo é ignorado em silêncio.
  *
- * Não guarda IP, user-agent nem qualquer dado pessoal (só um hash salgado com TTL de 2 s).
+ * Não guarda IP, user-agent nem qualquer dado pessoal (só hashes salgados que expiram até ao fim da hora).
  */
 
 export type ClickRecord = {
@@ -45,6 +45,18 @@ export function hasSameOriginReferer(headers: Headers, requestHost: string | nul
   return (ownHost !== "" && refHost === ownHost) || SITE_HOSTNAMES.has(ref.hostname.toLowerCase());
 }
 
+/** Recarregar ou reabrir um link /ir/ não é um novo clique a partir de uma página do site. */
+export function isOutboundReferer(headers: Headers): boolean {
+  const referer = headers.get("referer");
+  if (!referer) return false;
+  try {
+    const path = new URL(referer).pathname;
+    return path === "/ir" || path.startsWith("/ir/");
+  } catch {
+    return false;
+  }
+}
+
 /** true se o pedido for um prefetch do browser ou do Next.js. */
 export function isPrefetchRequest(headers: Headers): boolean {
   const purpose = `${headers.get("purpose") ?? ""} ${headers.get("sec-purpose") ?? ""}`.toLowerCase();
@@ -74,13 +86,17 @@ export function isUserNavigation(headers: Headers): boolean {
 export const BURST_WINDOW_SECONDS = 2;
 export const BURST_KEY_PREFIX = "burst:";
 
+/** Limites por janela fixa (UTC). O limite global trava rajadas distribuídas por vários IPs. */
+export const GLOBAL_CLICKS_PER_MINUTE = 6;
+export const VISITOR_CLICKS_PER_HOUR = 10;
+
 /** Primeiro IP de x-forwarded-for (ou x-real-ip). Nunca é guardado em claro. */
 export function clientIp(headers: Headers): string | null {
   const xff = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   return xff || headers.get("x-real-ip")?.trim() || null;
 }
 
-/** Hash curto (SHA-256 com salt secreto) do IP + user-agent; só vive no Redis 2 s. */
+/** Hash curto (SHA-256 com salt secreto) do IP + user-agent; expira até ao fim da hora. */
 export async function visitorHash(ip: string, userAgent: string | null): Promise<string> {
   const salt = process.env.CLIQUES_SECRET ?? "goricycle";
   const data = new TextEncoder().encode(salt + "|" + ip + "|" + (userAgent ?? ""));
@@ -152,13 +168,15 @@ export function buildClickCommands(record: ClickRecord, date = lisbonDate()): Re
 /**
  * Nunca lança: o registo não pode afectar o redirect.
  * Com visitorKey, aplica o travão anti-rajada: só o 1.º clique desse visitante em
- * BURST_WINDOW_SECONDS conta (SET NX EX; 1 comando extra por clique). Uma pessoa não
- * abre várias lojas em menos de 2 s; as rajadas vistas tinham 5–11 cliques em <1 s.
+ * BURST_WINDOW_SECONDS conta (SET NX EX). Depois, no máximo 10 cliques por visitante
+ * por hora e 6 cliques no site inteiro por minuto. O limite global também se aplica
+ * quando não há IP. Os contadores expiram no fim da respectiva janela.
  */
 export async function logClick(record: ClickRecord, visitorKey?: string | null): Promise<void> {
-  const config = getRedisConfig();
-  if (!config) return;
   try {
+    const config = getRedisConfig();
+    if (!config) return;
+
     if (visitorKey) {
       const [first] =
         (await redisPipeline(
@@ -167,7 +185,36 @@ export async function logClick(record: ClickRecord, visitorKey?: string | null):
         )) ?? [];
       if (first !== "OK") return;
     }
-    await redisPipeline(buildClickCommands(record), config);
+
+    const now = new Date();
+    const stamp = now.toISOString().slice(0, 16).replace(/[-:T]/g, "");
+    const minuteEnd = (Math.floor(now.getTime() / 60_000) + 1) * 60;
+    const hourEnd = (Math.floor(now.getTime() / 3_600_000) + 1) * 3600;
+    const limits = [
+      { key: `rate:min:${stamp}`, max: GLOBAL_CLICKS_PER_MINUTE, expires: minuteEnd },
+    ];
+    if (visitorKey) {
+      limits.push({
+        key: `rate:hour:${stamp.slice(0, 10)}:${visitorKey}`,
+        max: VISITOR_CLICKS_PER_HOUR,
+        expires: hourEnd,
+      });
+    }
+
+    // INCR e expiração na mesma chamada: nenhum contador fica sem prazo.
+    const commands: RedisCommand[] = limits.flatMap((limit): RedisCommand[] => [
+      ["INCR", limit.key],
+      ["EXPIREAT", limit.key, limit.expires],
+    ]);
+    const results = await redisPipeline(commands, config);
+    if (!results) return;
+    const allowed = limits.every((limit, i) => {
+      const count = results[i * 2];
+      return typeof count === "number" && Number.isInteger(count) && count >= 1 && count <= limit.max;
+    });
+    if (!allowed) return;
+
+    await redisPipeline(buildClickCommands(record, lisbonDate(now)), config);
   } catch (error) {
     console.error("[ir] falha a registar clique", error instanceof Error ? error.message : error);
   }
