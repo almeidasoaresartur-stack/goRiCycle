@@ -187,7 +187,7 @@ export function PriceAlertForm({
                 onChange={(event) => setSearchQuery(event.target.value)}
                 maxLength={140}
                 disabled={state.submitting}
-                placeholder="ex.: iPhone 13 recondicionado"
+                placeholder={compact ? "A tua pesquisa" : "ex.: iPhone 13 recondicionado"}
                 className={fieldClass}
               />
             </div>
