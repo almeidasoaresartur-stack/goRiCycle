@@ -202,6 +202,11 @@ export function formatModelosOfertas(models: number, offers: number): string {
   return `${models.toLocaleString("pt-PT")} modelos · ${offers.toLocaleString("pt-PT")} ofertas`;
 }
 
+export function formatLojasOfertasAtivas(storeCount: number): string {
+  if (storeCount === 1) return "1 loja com ofertas ativas hoje";
+  return `${storeCount.toLocaleString("pt-PT")} lojas com ofertas ativas hoje`;
+}
+
 function listingMatchesHub(listing: ProductListing, hub: HubConfig): boolean {
   if (hub.filters.tech && listing.tech !== hub.filters.tech) return false;
   if (hub.filters.brand) {
@@ -387,13 +392,17 @@ export function getIPhoneHubCatalog(): IPhoneHubCatalog {
   const stores = new Set<string>();
 
   for (const listing of listings) {
-    const slug = listingProductSlug(listing);
-    if (!indexation.get(slug)?.indexable) continue;
     const brand = resolveProductBrand(listing)?.toLowerCase();
     if (brand !== "apple" || listing.tech !== "smartphones") continue;
     if (!/iphone/i.test(listing.model)) continue;
 
+    // Contar lojas com stock de iPhone, mesmo quando a oferta não tem capacidade
+    // e por isso não gera uma página de produto indexável (caso típico da iServices).
     stores.add(listing.storeSlug);
+
+    const slug = listingProductSlug(listing);
+    if (!indexation.get(slug)?.indexable) continue;
+
     const group = grouped.get(slug);
     if (group) group.push(listing);
     else grouped.set(slug, [listing]);
