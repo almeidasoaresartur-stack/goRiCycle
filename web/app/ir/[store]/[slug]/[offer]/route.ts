@@ -3,6 +3,7 @@ import { after, type NextRequest, NextResponse } from "next/server";
 import {
   hasSameOriginReferer,
   isBotUserAgent,
+  isOutboundReferer,
   isPrefetchRequest,
   isUserNavigation,
   logClick,
@@ -54,7 +55,8 @@ async function handle(request: NextRequest, context: RouteContext, countClick: b
     hasSameOriginReferer(
       request.headers,
       request.headers.get("x-forwarded-host") ?? request.headers.get("host"),
-    );
+    ) &&
+    !isOutboundReferer(request.headers);
 
   if (shouldCount) {
     const record = {

@@ -87,8 +87,10 @@ export default function PrivacidadePage() {
                   origem e a data e hora.
                 </p>
                 <p>
-                  Para filtrar cliques repetidos ou automáticos, é calculado um hash temporário
-                  que expira ao fim de 2 segundos. Não guardamos endereços IP em claro nem criamos
+                  Para filtrar cliques repetidos ou automáticos, é calculado um hash temporário,
+                  guardado durante 2 segundos para evitar repetições imediatas e, no máximo,
+                  até ao fim da hora em curso para limitar o número de cliques por visitante.
+                  Não guardamos endereços IP em claro nem criamos
                   perfis de utilizador.
                 </p>
               </Section>
