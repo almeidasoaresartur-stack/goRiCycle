@@ -1,0 +1,38 @@
+# goRiCycle
+
+> Comparador independente de preços de smartphones e tablets recondicionados à venda em Portugal (iPhone, iPad, Samsung Galaxy e Google Pixel). Compara as ofertas da iServices, Refurbed, Swappie, Certideal e Callphone. O goRiCycle não é uma loja: não vende, não processa pagamentos nem gere encomendas, entregas, devoluções ou garantias. A compra é sempre feita na loja escolhida.
+
+## Como funciona
+- Comparamos o mesmo modelo, capacidade e estado estético entre lojas que entregam em Portugal.
+- Os preços são recolhidos automaticamente todos os dias e há uma verificação completa do catálogo ao domingo. A data da última atualização aparece no rodapé de cada página.
+- As ofertas são ordenadas por preço. O preço válido é sempre o indicado pela loja no momento da compra.
+- Alguns links para lojas podem ter parâmetros de afiliação; se houver compra, o goRiCycle pode receber uma comissão, sem custo para o comprador e sem influenciar a ordenação.
+
+## Quem está por trás
+- Responsável: Jorge de Almeida, Alcobaça, Portugal
+- Contacto: contact@goricycle.com
+- [Sobre o goRiCycle](https://goricycle.com/sobre)
+- [Contacto](https://goricycle.com/contacto)
+
+## Comparar preços
+- [iPhone recondicionado em Portugal, por geração](https://goricycle.com/iphone-recondicionado)
+- [Smartphones recondicionados](https://goricycle.com/smartphones)
+- [Tablets recondicionados](https://goricycle.com/tablets)
+- [Apple recondicionada (iPhone e iPad)](https://goricycle.com/marca/apple)
+- [Samsung Galaxy recondicionado](https://goricycle.com/marca/samsung)
+
+## Guias de compra
+- [Melhor iPhone recondicionado por orçamento em Portugal](https://goricycle.com/blog/melhor-iphone-recondicionado-por-orcamento)
+- [As 5 lojas que comparamos: qual escolher e para quê](https://goricycle.com/blog/comparacao-lojas-certideal-iservices-swappie-refurbed-callphone)
+- [Garantia da bateria em recondicionados, loja a loja](https://goricycle.com/blog/garantia-bateria-recondicionados-comparacao-lojas)
+- [O que significa o estado de um recondicionado, loja a loja](https://goricycle.com/blog/graus-estado-recondicionados-comparacao-lojas)
+- [iPhone 14 ou iPhone 15 recondicionado](https://goricycle.com/blog/iphone-14-vs-iphone-15-recondicionado)
+- [iPhone 15 ou iPhone 16 recondicionado](https://goricycle.com/blog/iphone-15-vs-iphone-16-recondicionado)
+- [Ainda faz sentido comprar um iPhone 13 em 2026?](https://goricycle.com/blog/iphone-13-vale-a-pena-2026)
+- [Todos os artigos do blog](https://goricycle.com/blog)
+
+## Informação
+- [Perguntas frequentes](https://goricycle.com/faq)
+- [Política de privacidade](https://goricycle.com/privacidade)
+- [Termos e responsabilidade](https://goricycle.com/termos)
+- [Sitemap](https://goricycle.com/sitemap.xml)
