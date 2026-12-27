@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import { Bell } from "lucide-react";
 
@@ -10,6 +10,21 @@ const FORMSPREE_FORM_ID =
 
 /** Destino das submissões Formspree (configurado em formspree.io → alerta@goricycle.com). */
 export const PRICE_ALERT_EMAIL = "alerta@goricycle.com";
+
+const FOUND_VIA_OPTIONS = [
+  "Google",
+  "ChatGPT ou outra IA",
+  "Reddit ou fórum",
+  "Amigo",
+  "Outro",
+] as const;
+
+type FoundViaOption = (typeof FOUND_VIA_OPTIONS)[number];
+
+const SEARCH_QUERY_SOURCES: ReadonlySet<string> = new Set([
+  "Google",
+  "ChatGPT ou outra IA",
+]);
 
 type PriceAlertFormProps = {
   model: string;
@@ -39,6 +54,10 @@ export function PriceAlertForm({
 }: PriceAlertFormProps) {
   const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
   const [mobileExpanded, setMobileExpanded] = useState(false);
+  const [foundVia, setFoundVia] = useState<FoundViaOption | "">("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const fieldId = useId();
+  const showSearchQuery = SEARCH_QUERY_SOURCES.has(foundVia);
 
   if (state.succeeded) {
     return (
@@ -51,6 +70,7 @@ export function PriceAlertForm({
   }
 
   const subject = `Alerta de preço: ${model}${storage ? ` ${storage}` : ""}`;
+  const fieldClass = `min-h-[40px] w-full rounded-lg border border-slate-200 bg-white px-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 disabled:opacity-60 ${compact ? "text-xs" : "text-sm"}`;
 
   return (
     <div
@@ -82,7 +102,7 @@ export function PriceAlertForm({
 
       <div className={mobileExpanded ? "block" : "hidden md:block"}>
         <form
-          className={`flex flex-col gap-2 ${mobileExpanded ? "mt-0" : "mt-3"} ${compact ? "" : "md:mt-3 md:flex-row md:items-start"}`}
+          className={`flex flex-col gap-2 ${mobileExpanded ? "mt-0" : "mt-3"} ${compact ? "" : "md:mt-3"}`}
           onSubmit={handleSubmit}
         >
           <input type="hidden" name="_subject" value={subject} />
@@ -91,31 +111,87 @@ export function PriceAlertForm({
           <input type="hidden" name="grade" value={grade ?? ""} />
           <input type="hidden" name="price" value={formatPrice(price)} />
 
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <input
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              placeholder="o.teu@email.com"
+          <div
+            className={`flex flex-col gap-2 ${compact ? "" : "md:flex-row md:items-start"}`}
+          >
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <input
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                placeholder="o.teu@email.com"
+                disabled={state.submitting}
+                className={fieldClass}
+              />
+              <ValidationError
+                prefix="Email"
+                field="email"
+                errors={state.errors}
+                className="text-xs text-red-600"
+              />
+            </div>
+
+            <button
+              type="submit"
               disabled={state.submitting}
-              className={`min-h-[40px] w-full rounded-lg border border-slate-200 bg-white px-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 disabled:opacity-60 ${compact ? "text-xs" : "text-sm"}`}
-            />
-            <ValidationError
-              prefix="Email"
-              field="email"
-              errors={state.errors}
-              className="text-xs text-red-600"
-            />
+              className={`inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg bg-emerald-900 px-4 font-semibold text-white transition hover:bg-emerald-950 disabled:cursor-not-allowed disabled:opacity-60 ${compact ? "text-xs" : "text-sm"}`}
+            >
+              {state.submitting ? "A enviar…" : "Avisar-me"}
+            </button>
           </div>
 
-          <button
-            type="submit"
-            disabled={state.submitting}
-            className={`inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg bg-emerald-900 px-4 font-semibold text-white transition hover:bg-emerald-950 disabled:cursor-not-allowed disabled:opacity-60 ${compact ? "text-xs" : "text-sm"}`}
-          >
-            {state.submitting ? "A enviar…" : "Avisar-me"}
-          </button>
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor={`${fieldId}-found-via`}
+              className={`font-medium text-slate-600 ${compact ? "text-[11px]" : "text-xs"}`}
+            >
+              Como nos encontraste?{" "}
+              <span className="font-normal text-slate-400">(opcional)</span>
+            </label>
+            <select
+              id={`${fieldId}-found-via`}
+              name="como_nos_encontraste"
+              value={foundVia}
+              disabled={state.submitting}
+              onChange={(event) => {
+                const next = event.target.value as FoundViaOption | "";
+                setFoundVia(next);
+                if (!SEARCH_QUERY_SOURCES.has(next)) setSearchQuery("");
+              }}
+              className={fieldClass}
+            >
+              <option value="">Prefiro não dizer</option>
+              {FOUND_VIA_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {showSearchQuery ? (
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor={`${fieldId}-search-query`}
+                className={`font-medium text-slate-600 ${compact ? "text-[11px]" : "text-xs"}`}
+              >
+                O que pesquisaste?{" "}
+                <span className="font-normal text-slate-400">(opcional)</span>
+              </label>
+              <input
+                id={`${fieldId}-search-query`}
+                type="text"
+                name="o_que_pesquisaste"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                maxLength={140}
+                disabled={state.submitting}
+                placeholder={compact ? "A tua pesquisa" : "ex.: iPhone 13 recondicionado"}
+                className={fieldClass}
+              />
+            </div>
+          ) : null}
         </form>
 
         <ValidationError errors={state.errors} className="mt-2 text-xs text-red-600" />

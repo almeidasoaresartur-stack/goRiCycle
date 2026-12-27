@@ -101,6 +101,11 @@ export default function PrivacidadePage() {
                   pedido para <code>alerta@goricycle.com</code>.
                 </p>
                 <p>
+                  Podes, se quiseres, indicar como nos encontraste e, se tiveres chegado pelo Google
+                  ou por uma IA, o que pesquisaste. Esta resposta é opcional e serve apenas para
+                  percebermos como os visitantes encontram o site.
+                </p>
+                <p>
                   Usamos o teu email apenas para te avisar de descidas de preço do produto
                   escolhido. Conservamo-lo enquanto o alerta estiver ativo ou até pedires o seu
                   apagamento.
@@ -147,7 +152,7 @@ export default function PrivacidadePage() {
             </div>
 
             <p className="mt-8 text-center text-xs text-slate-500">
-              Última atualização: 20 de dezembro de 2026 · Ver também os{" "}
+              Última atualização: 27 de dezembro de 2026 · Ver também os{" "}
               <Link href="/termos" className={linkClass}>
                 termos e responsabilidade
               </Link>

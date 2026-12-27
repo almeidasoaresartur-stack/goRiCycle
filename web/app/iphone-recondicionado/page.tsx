@@ -7,6 +7,7 @@ import { ProductCardImage } from "@/components/ProductCardImage";
 import { RelatedBlogPosts } from "@/components/RelatedBlogPosts";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
+  formatLojasOfertasAtivas,
   formatModelosOfertas,
   getIPhoneHubCatalog,
   getRelatedBlogPosts,
@@ -42,7 +43,7 @@ export function generateMetadata(): Metadata {
   const canonical = canonicalPath(IPHONE_HUB_PATH);
   const priceText = catalog.minPrice != null ? ` a partir de ${formatOgPrice(catalog.minPrice)}€` : "";
   const title = "iPhone recondicionado em Portugal — compara preços por geração | goRiCycle";
-  const description = `Compara ${catalog.totalModels} modelos de iPhone recondicionado em Portugal${priceText} em ${catalog.storeCount} lojas com entrega em Portugal. Todos os modelos por geração, do mais recente ao SE.`;
+  const description = `Compara ${catalog.totalModels} modelos de iPhone recondicionado em Portugal${priceText} em ${formatLojasOfertasAtivas(catalog.storeCount)}. Todos os modelos por geração, do mais recente ao SE.`;
 
   return {
     title,
@@ -71,7 +72,7 @@ export default function IPhoneRecondicionadoHubPage() {
   const posts = getRelatedBlogPosts(IPHONE_RELATED_BLOG_SLUGS);
   const stats = getCatalogStats();
   const priceText = catalog.minPrice != null ? ` a partir de ${formatOgPrice(catalog.minPrice)}€` : "";
-  const pageDescription = `Compara ${catalog.totalModels} modelos de iPhone recondicionado em Portugal${priceText} em ${catalog.storeCount} lojas verificadas, organizados por geração.`;
+  const pageDescription = `Compara ${catalog.totalModels} modelos de iPhone recondicionado em Portugal${priceText} em ${formatLojasOfertasAtivas(catalog.storeCount)}, organizados por geração.`;
 
   return (
     <>
@@ -108,8 +109,8 @@ export default function IPhoneRecondicionadoHubPage() {
             iPhone recondicionado em Portugal
           </h1>
           <p className="mt-3 text-sm text-slate-500">
-            {formatModelosOfertas(catalog.totalModels, catalog.totalOffers)} em {catalog.storeCount}{" "}
-            lojas com entrega em Portugal
+            {formatModelosOfertas(catalog.totalModels, catalog.totalOffers)} em{" "}
+            {formatLojasOfertasAtivas(catalog.storeCount)}
             {catalog.minPrice != null ? ` · a partir de ${formatPrice(catalog.minPrice)}` : ""}
           </p>
 
