@@ -10,6 +10,275 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "recondicionado-novo-ou-usado-olx",
+    title: "Recondicionado, novo ou usado do OLX: qual escolher?",
+    description:
+      "Recondicionado, novo ou usado do OLX? Compara os riscos, a garantia, a bateria e os preços para perceberes qual opção faz mais sentido para ti.",
+    metaTitle: "Recondicionado, novo ou usado do OLX: qual escolher?",
+    publishedAt: "2026-12-27",
+    readingMinutes: 7,
+    content: `Se queres gastar menos num telemóvel sem teres de resolver sozinho uma eventual avaria, um recondicionado comprado numa loja costuma ser um bom meio-termo. Um telemóvel novo faz sentido para quem não aceita marcas de uso ou quer o modelo mais recente. Um usado do OLX pode sair mais barato, mas exige que verifiques tu próprio o aparelho e aceites mais risco.
+
+## Opções: qual é a diferença entre as três?
+
+Um **telemóvel novo** nunca foi usado por outra pessoa e não tem marcas de uso.
+
+Um **telemóvel recondicionado** já foi usado. Uma loja ou um fornecedor volta a prepará-lo para venda: em regra, testa o funcionamento, apaga os dados do anterior proprietário e classifica o estado estético. O processo varia de loja para loja, por isso «recondicionado» não significa automaticamente bateria nova nem ausência de marcas no ecrã.
+
+O OLX tem anúncios de particulares e de profissionais, e essa distinção determina os teus direitos se o telemóvel avariar.
+
+## Garantia: o que diz a lei em Portugal
+
+Segundo o [portal gov.pt](https://www.gov.pt/guias/garantia-de-produtos-comprados-em-portugal), numa compra a um vendedor profissional em Portugal, os bens móveis, como os telemóveis, têm uma garantia legal de **3 anos**, nos termos do Decreto-Lei n.º 84/2021. Isto aplica-se tanto a produtos novos como a produtos usados.
+
+Nos bens usados, a lei permite reduzir a garantia legal de 3 anos para 18 meses, mas **apenas por acordo entre o comprador e o vendedor**. Essa redução **não se aplica aos bens que o vendedor identificou como recondicionados** no momento da venda. Guarda a fatura e confirma que nela consta que o produto é recondicionado.
+
+A garantia legal é distinta da garantia que cada loja anuncia no seu próprio site. Segundo o catálogo do goRiCycle, consultado a 27 de dezembro de 2026, as lojas anunciam os seguintes prazos: **36 meses na iServices; 24 meses na Refurbed, na Certideal e na Callphone; e 12 meses na Swappie**. Alguns destes prazos são inferiores aos 3 anos da garantia legal. Quando se aplica a lei portuguesa, o prazo anunciado pela loja não elimina os direitos que o Decreto-Lei n.º 84/2021 te dá.
+
+Se comprares no OLX a uma empresa, também estás a comprar a um profissional. Se comprares a um particular, a garantia legal do consumidor não se aplica. Se o aparelho tiver defeitos, continuas a ter alguma proteção prevista no Código Civil, mas é mais limitada e, na prática, depende muito de conseguires voltar a contactar o vendedor.
+
+Antes de comprares, confirma sempre com a loja vendedora qual é a empresa responsável pela venda, que prazo de garantia anuncia e que condições se aplicam à tua compra.
+
+## Bateria: não confundas o aspeto com a autonomia
+
+A bateria perde capacidade com o tempo e, num recondicionado ou num usado, o estado depende da unidade concreta.
+
+Um iPhone sem riscos pode ter uma bateria bastante gasta, e outro com marcas na estrutura pode ter uma bateria em melhor estado. Por isso, pede sempre a percentagem de saúde da bateria, que no iPhone aparece em Definições, na secção da bateria.
+
+- **Recondicionado:** confirma na ficha da loja a percentagem mínima garantida e se a bateria tem condições diferentes das do resto do aparelho.
+- **Usado do OLX:** pede uma captura de ecrã recente e volta a verificar a percentagem no momento da entrega. A informação de uma captura enviada por mensagem pode não corresponder ao aparelho que recebes.
+
+Se a bateria estiver gasta, soma o custo de uma eventual substituição ao preço pedido. Explicamos os detalhes no artigo sobre a [garantia da bateria nos recondicionados](/blog/garantia-bateria-recondicionados-comparacao-lojas).
+
+## Riscos: o que verificar antes de comprares no OLX
+
+Se comprares a um particular, testa o telemóvel antes de pagares:
+
+- Confirma que o vendedor termina a sessão na conta Apple ou Google e apaga o conteúdo. Um iPhone que continue associado à conta anterior pode ficar bloqueado e inutilizável.
+- Verifica o modelo e a capacidade em Definições e compara-os com o anúncio.
+- Testa o ecrã tátil, as câmaras, o altifalante, o microfone, os botões e o carregamento.
+- Pergunta se houve reparações e que peças foram substituídas.
+- Guarda o anúncio, a conversa e um comprovativo da venda.
+
+Desconfia de preços muito abaixo dos indicados nos restantes anúncios e de pedidos de pagamento antecipado sem possibilidade de ver o aparelho. Se o encontro for presencial, escolhe um local público.
+
+Num recondicionado, o nome do grau estético muda de loja para loja, como mostramos no guia sobre os [graus de estado dos recondicionados](/blog/graus-estado-recondicionados-comparacao-lojas).
+
+## Diferenças de preço: exemplos do catálogo
+
+O goRiCycle não recolhe preços de telemóveis novos nem de anúncios do OLX. Estes são os preços de referência dos recondicionados:
+
+| Modelo recondicionado | Preço mínimo | Loja com o preço mínimo | Ofertas |
+|---|---|---|---|
+| [iPhone 13 128GB](/produto/iphone-13-128gb-recondicionado) | a partir de 265,54 € | Refurbed | 3 ofertas em 3 lojas |
+| [iPhone 15 128GB](/produto/iphone-15-128gb-recondicionado) | a partir de 416,28 € | Refurbed | 4 ofertas em 4 lojas |
+| [iPhone 16 128GB](/produto/iphone-16-128gb-recondicionado) | a partir de 585 € | Swappie | 7 ofertas em 3 lojas |
+
+*Preços consultados a 27 de dezembro de 2026, no catálogo atualizado a 26 de dezembro de 2026. Mudam todos os dias: confirma o preço e as condições com a loja vendedora.*
+
+No iPhone 15 128GB, a oferta mais barata era da Refurbed, a partir de 416,28 €, no estado Bom. Na Swappie, o mesmo modelo, também no estado Bom, estava a partir de 449 €. A oferta mais cara era da Callphone, a partir de 479 €, no estado Excelente: uma diferença de 62,72 € face à mais barata. Ou seja, mesmo entre os recondicionados, vale a pena comparar lojas antes de decidires.
+
+Para avaliares um anúncio do OLX ou o preço de um telemóvel novo, compara ofertas do mesmo modelo e da mesma capacidade e vê o que recebes em troca da diferença. Se o usado de um particular custar apenas um pouco menos do que um recondicionado, a poupança dificilmente compensa o risco adicional. Se um modelo novo, em promoção, custar pouco mais do que o mesmo modelo recondicionado, o novo pode ser a melhor compra.
+
+## Escolha: para quem faz sentido cada opção?
+
+**Escolhe um novo se** queres um aparelho sem qualquer marca de uso, procuras um modelo que acabou de sair ou encontraste uma promoção que reduz muito a diferença de preço. A alternativa é um recondicionado recente num estado estético elevado.
+
+**Escolhe um recondicionado se** queres pagar menos, mas preferes comprar a uma loja, com informação sobre o estado do aparelho e garantia. A alternativa é um usado vendido por um profissional no OLX, desde que confirmes as condições.
+
+**Escolhe um usado de um particular se** o orçamento é muito limitado, sabes testar o aparelho e a diferença de preço é significativa. Pode servir, por exemplo, como telemóvel de reserva. A alternativa é um recondicionado de uma geração anterior ou com mais marcas de uso, que pode custar um valor semelhante.
+
+Se procuras um iPhone, vê os modelos disponíveis por geração em [iPhone recondicionado em Portugal](/iphone-recondicionado).
+
+## Perguntas frequentes
+
+**Um telemóvel recondicionado comprado numa loja tem garantia em Portugal?**
+Sim. Segundo o gov.pt, a garantia legal dos bens móveis comprados a um profissional em Portugal é de 3 anos. Nos bens usados, este prazo pode ser reduzido para 18 meses por acordo entre o comprador e o vendedor, exceto se o bem for anunciado como recondicionado. Confirma sempre as condições com a loja vendedora.
+
+**Comprar um telemóvel usado no OLX é seguro?**
+Pode ser, desde que verifiques quem vende e testes o aparelho. Se o vendedor for um particular, não tens a garantia legal aplicável às compras a profissionais. Confirma sobretudo que o telemóvel já não está associado à conta do anterior proprietário.
+
+**Um recondicionado traz sempre bateria nova?**
+Não. Depende da loja e da oferta. Consulta a percentagem de saúde da bateria ou o mínimo indicado na ficha do produto antes de comprares.
+
+**Um telemóvel recondicionado é sempre mais barato do que um novo?**
+Nem sempre. Uma promoção num modelo novo pode aproximar os preços. Compara o mesmo modelo e a mesma capacidade e confirma o preço final com a loja vendedora.`,
+  },
+  {
+    slug: "que-ipad-recondicionado-comprar",
+    title: "Que iPad recondicionado comprar: 10, 11, Air, mini ou Pro?",
+    description:
+      "iPads recondicionados com preços de referência: compara o iPad 10, o iPad 11, o Air, o mini e o Pro e vê qual se adequa melhor às tuas necessidades.",
+    metaTitle: "Que iPad recondicionado comprar: 10, 11, Air, mini ou Pro?",
+    publishedAt: "2026-12-27",
+    readingMinutes: 7,
+    content: `Para a maioria das pessoas, o iPad 11 é um bom ponto de partida: chega para navegar, ver séries, estudar e tomar notas. O iPad mini é para quem quer levar o tablet para todo o lado, o iPad Air para quem precisa de mais desempenho e o iPad Pro para quem trabalha com aplicações exigentes. Antes de escolheres entre iPads recondicionados, pensa no que vais fazer com o tablet e em quantos anos pretendes usá-lo.
+
+## Resumo dos preços por modelo
+
+| Modelo | Preço mínimo | Loja com o preço mínimo | Indicado para |
+|---|---|---|---|
+| [iPad 10 64GB](/produto/ipad-10-64gb-recondicionado) | a partir de 391,99 € | Refurbed | Uso ocasional e familiar |
+| [iPad 11 128GB](/produto/ipad-11-128gb-recondicionado) | a partir de 459 € | Swappie | Uso diário e estudo |
+| [iPad mini 6 64GB](/produto/ipad-mini-6-64gb-recondicionado) | a partir de 369 € | Swappie | Leitura e transporte |
+| [iPad mini 7 128GB](/produto/ipad-mini-7-128gb-recondicionado) | a partir de 509 € | Swappie | Portabilidade com mais espaço |
+| [iPad Air 5 64GB](/produto/ipad-air-5-64gb-recondicionado) | a partir de 509 € | Swappie | Desenho e multitarefa |
+| [iPad Air 2026 11" 128GB](/produto/ipad-air-2026-11-128gb-recondicionado) | a partir de 666,99 € | Refurbed | Trabalho criativo durante vários anos |
+| [iPad Pro 2021 11" 128GB](/produto/ipad-pro-2021-11-128gb-recondicionado) | a partir de 539 € | Swappie | Edição e ecrã mais fluido |
+
+*Preços consultados a 27 de dezembro de 2026, no catálogo atualizado a 26 de dezembro de 2026. Mudam todos os dias: confirma o preço e as condições com a loja vendedora.*
+
+## iPad 10 e iPad 11 recondicionados: para uso quotidiano
+
+O **iPad de 10.ª geração**, de 2022, tem um ecrã de 10,9 polegadas e ligação USB-C. Serve para ver vídeos, fazer videochamadas, ler e navegar na internet, incluindo como tablet partilhado pela família.
+
+O **iPad 11**, lançado em 2025, mantém um formato semelhante e começa nos 128 GB, o dobro da versão base do iPad 10. No dia da consulta, o iPad 11 128GB custava a partir de 459 €, mais 67,01 € do que o iPad 10 64GB. O iPad 10 de 256 GB estava a partir de 448,99 € na Refurbed.
+
+**Para quem:** estudantes, famílias e quem usa o tablet sobretudo para consumir conteúdos. **Alternativas:** se queres gastar menos, o [iPad 9 64GB](/produto/ipad-9-64gb-recondicionado) estava a partir de 269,99 € na Certideal, mas é de 2021 e usa ligação Lightning. Se vais desenhar com frequência, considera um iPad Air. Para escolher o armazenamento, lê o nosso guia sobre o [iPad 11 recondicionado de 128GB, 256GB ou 512GB](/blog/ipad-11-recondicionado-128gb-256gb-512gb).
+
+## iPad mini recondicionado: para levar contigo
+
+O iPad mini 6 e o iPad mini 7 têm um ecrã de 8,3 polegadas. São práticos para ler nos transportes, consultar receitas, tomar notas rápidas ou levar para o trabalho de campo. Para ver filmes durante muito tempo ou escrever com teclado, o ecrã pequeno torna-se uma limitação.
+
+O [iPad mini 6 64GB recondicionado](/produto/ipad-mini-6-64gb-recondicionado), de 2021, estava a partir de 369 € na Swappie. O [iPad mini 7 128GB recondicionado](/produto/ipad-mini-7-128gb-recondicionado), de 2024, estava a partir de 509 €, também na Swappie. A diferença de 140 € dá-te um modelo mais recente, o dobro do armazenamento e suporte para a Apple Intelligence.
+
+**Para quem:** quem dá prioridade ao tamanho e ao peso. **Alternativas:** o iPad 11, se afinal vais usar o tablet mais em casa, ou o próprio telemóvel, se só precisas de ler mensagens e consultar mapas de vez em quando.
+
+## iPad Air recondicionado: para trabalhar
+
+O iPad Air 5, de 2022, usa o chip M1, que continua a dar margem para trabalhar com várias aplicações, editar fotografias e desenhar.
+
+O mesmo iPad Air de 2022 com 64 GB aparece em duas páginas, porque as lojas lhe dão nomes diferentes. O [iPad Air 5 64GB](/produto/ipad-air-5-64gb-recondicionado) estava a partir de 509 € na Swappie, e o [iPad Air (2022) 64GB](/produto/ipad-air-2022-64gb-recondicionado) estava a partir de 490,99 € na Refurbed. Há ainda uma terceira página, a do [iPad Air 2022 sem capacidade indicada](/produto/ipad-air-2022-recondicionado), com uma oferta do mesmo modelo na iServices a partir de 459 €. Como não sabemos a capacidade desta oferta, confirma-a com a loja vendedora, bem como a disponibilidade.
+
+Se 64 GB forem poucos, considera o [iPad Air 2024 11" 128GB](/produto/ipad-air-2024-11-128gb-recondicionado), que estava a partir de 549 € na Swappie. Por mais 40 € do que o iPad Air 5 da mesma loja, ficavas com um modelo dois anos mais recente e o dobro do espaço. O [iPad Air 2026 11" 128GB](/produto/ipad-air-2026-11-128gb-recondicionado), com chip M4, estava a partir de 666,99 € na Refurbed.
+
+**Para quem:** estudantes universitários, quem desenha e quem quer usar o iPad com teclado para trabalhar. **Alternativas:** o iPad 11, se o teu trabalho se resume a documentos e apresentações simples, ou um iPad Pro anterior, se valorizas um ecrã com maior taxa de atualização.
+
+## iPad Pro recondicionado: para tarefas profissionais exigentes
+
+O iPad Pro distingue-se sobretudo pelo ecrã ProMotion, com taxa de atualização até 120 Hz, e pelo desempenho. Faz diferença na edição de vídeo, na ilustração profissional e em jogos exigentes. Para ler, ver séries e tomar notas, dificilmente vais notar uma vantagem suficiente para justificar o preço dos modelos recentes.
+
+Um iPad Pro não é necessariamente uma boa compra só por ter «Pro» no nome. O [iPad Pro 2018 64GB](/produto/ipad-pro-2018-64gb-recondicionado) estava a partir de 483,99 € na Refurbed. Não recebe o iPadOS 27. O [iPad Pro 2021 11" 128GB](/produto/ipad-pro-2021-11-128gb-recondicionado), com chip M1, estava a partir de 539 € na Swappie e é compatível com o iPadOS 27.
+
+**Para quem:** profissionais e utilizadores que sabem que aplicação vai beneficiar do ecrã ou do desempenho. **Alternativas:** um iPad Air recente, que pode ser mais equilibrado do que um Pro antigo.
+
+## Samsung Galaxy Tab recondicionado: para quem prefere Android
+
+Se usas um telemóvel Android ou preferes o sistema da Samsung, vale a pena olhar para os Galaxy Tab. No catálogo, o [Samsung Galaxy Tab S6 Lite 64GB](/produto/samsung-galaxy-tab-s6-lite-64gb-recondicionado), versão de 2022, estava a partir de 256,99 € na Refurbed. É uma opção para leitura, vídeo e notas, mas confirma durante quanto tempo ainda recebe atualizações.
+
+No outro extremo, o [Galaxy Tab S10 Ultra 256GB](/produto/samsung-galaxy-tab-s10-ultra-x926-256gb-recondicionado) estava a partir de 811,19 € na Refurbed e tem um ecrã de 14,6 polegadas. Serve para quem quer muito espaço de ecrã, não para quem procura um tablet leve. Se já tens iPhone ou Mac e usas a partilha de ficheiros e aplicações entre dispositivos Apple, um iPad tende a integrar-se melhor.
+
+## O que confirmar antes de comprar
+
+- **Armazenamento:** os iPads não permitem aumentar o espaço com cartão de memória. Se guardas vídeos, jogos ou muitos documentos, escolhe uma capacidade que te dê alguma folga.
+- **Acessórios:** a compatibilidade do Apple Pencil e dos teclados varia entre gerações. Confirma o modelo exato antes de comprares acessórios.
+- **Wi-Fi ou dados móveis:** confirma se a versão tem apenas Wi-Fi. Para a maioria das pessoas, partilhar a internet do telemóvel resolve as situações ocasionais.
+- **Garantia:** segundo o catálogo consultado, as lojas anunciam nos seus sites a sua própria garantia: 36 meses na iServices, 24 meses na Refurbed, na Certideal e na Callphone, e 12 meses na Swappie. Esta é distinta da garantia legal de 3 anos prevista no Decreto-Lei n.º 84/2021 para compras a profissionais em Portugal. Confirma sempre as condições com a loja vendedora.
+
+## Perguntas frequentes
+
+**Qual é o melhor iPad recondicionado para a maioria das pessoas?**
+O iPad 11 é uma escolha equilibrada para uso diário, porque é recente e começa nos 128 GB. Se o orçamento for menor, compara o iPad 10 e o iPad 9.
+
+**Vale a pena comprar um iPad Air recondicionado em vez do iPad 11?**
+Vale a pena se vais desenhar, editar fotografias ou trabalhar com várias aplicações ao mesmo tempo. Para ver vídeos, navegar e ler, o iPad 11 costuma chegar.
+
+**iPad mini 6 ou iPad mini 7 recondicionado?**
+O mini 6 é a opção mais barata para leitura e tarefas simples. O mini 7 compensa se queres mais armazenamento, um modelo mais recente e acesso à Apple Intelligence.
+
+**Um iPad Pro antigo é melhor do que um iPad Air recente?**
+Não necessariamente. Um Pro antigo pode ter um ecrã mais fluido, mas resta-lhe menos tempo de atualizações. Compara o ano de lançamento e confirma as condições com a loja vendedora.`,
+  },
+  {
+    slug: "iphone-8-plus-x-xs-vale-a-pena-2026",
+    title: "iPhone 8 Plus, X e XS em 2026: ainda vale a pena?",
+    description:
+      "O iPhone 8 Plus, o iPhone X e o iPhone XS já não recebem o iOS atual. Vê para quem ainda servem em 2026 e que alternativas mais recentes existem.",
+    metaTitle: "iPhone 8 Plus, X e XS em 2026: ainda vale a pena?",
+    publishedAt: "2026-12-27",
+    readingMinutes: 7,
+    content: `Para a maioria das pessoas, **não vale a pena comprar um iPhone 8 Plus, um iPhone X ou um iPhone XS em 2026**. Nenhum destes modelos recebe a versão atual do iOS e, nos preços que encontrámos, há alternativas mais recentes que custam o mesmo ou menos. Se já tens um e ele funciona bem, podes continuar a usá-lo para tarefas simples. Comprar um agora é outra questão.
+
+## iOS: até que versão chegam estes modelos?
+
+O iPhone 8 Plus e o iPhone X foram lançados em 2017; o iPhone XS, em 2018. O iOS 27, lançado em setembro de 2026, é compatível com o iPhone 11 e modelos posteriores, bem como com o iPhone SE de 2020 e modelos posteriores.
+
+| Modelo | Última versão principal do iOS | Atualização mais recente encontrada |
+|---|---|---|
+| iPhone 8 Plus | iOS 16 | iOS 16.7.16, a 11 de maio de 2026 |
+| iPhone X | iOS 16 | iOS 16.7.16, a 11 de maio de 2026 |
+| iPhone XS | iOS 18 | iOS 18.7.13, a 21 de dezembro de 2026 |
+
+*Dados da [lista de atualizações de segurança da Apple](https://support.apple.com/en-us/100100), consultada a 27 de dezembro de 2026.*
+
+A Apple ainda publica algumas correções de segurança para estes modelos, mas sem um calendário garantido. O iPhone XS recebeu correções mais recentemente do que o 8 Plus e o X. Isso não muda o essencial: os três ficaram sem novas funcionalidades do sistema e podem deixar de receber correções a qualquer momento.
+
+## Aplicações: o problema aparece aos poucos
+
+Um telemóvel não deixa de funcionar no dia em que perde o suporte da Apple. As chamadas, as mensagens SMS, a câmara e a música continuam disponíveis. O problema surge nas aplicações.
+
+Cada programador define a versão mínima do iOS exigida pela sua aplicação. Com o tempo, as aplicações de bancos, de mensagens, de transportes e as redes sociais vão deixando de aceitar sistemas antigos. Podes ficar com uma versão anterior da aplicação, que ainda abre mas já não recebe atualizações, ou deixar de a conseguir instalar. Não é possível prever a data exata para cada aplicação.
+
+Antes de comprares, confirma na App Store os requisitos das aplicações de que não podes prescindir, sobretudo as do banco e as de autenticação. Para um telemóvel onde vais guardar dados bancários e palavras-passe, não recomendamos nenhum destes três modelos.
+
+## Bateria e armazenamento
+
+São telemóveis com oito ou nove anos. Mesmo recondicionados, podem ter a bateria original ou uma já substituída, consoante a unidade. Pede a percentagem de saúde da bateria e confirma se há indicação de peças substituídas. Se for preciso trocar a bateria pouco depois da compra, esse custo pode eliminar qualquer poupança.
+
+A capacidade também conta. As versões mais baratas destes modelos têm 64 GB, e parte desse espaço é ocupada pelo sistema. O espaço restante chega para chamadas, poucas aplicações e fotografias guardadas na nuvem, mas enche depressa se gravares vídeos.
+
+Estes três modelos usam ligação Lightning e não têm 5G. Para uso básico, a falta de 5G não costuma ser um problema. O cabo Lightning pode ser um incómodo se os teus outros dispositivos já usam USB-C.
+
+## Preços: os modelos antigos já não são os mais baratos
+
+| Modelo | Preço mínimo | Loja com o preço mínimo | iOS 27 |
+|---|---|---|---|
+| [iPhone 8 Plus 64GB](/produto/iphone-8-plus-64gb-recondicionado) | a partir de 223,99 € | Certideal | Não |
+| [iPhone X 64GB](/produto/iphone-x-64gb-recondicionado) | a partir de 161,99 € | Certideal | Não |
+| [iPhone XS 64GB](/produto/iphone-xs-64gb-recondicionado) | a partir de 192,99 € | Certideal | Não |
+| [iPhone SE (2022) 64GB](/produto/iphone-se-2022-64gb-recondicionado) | a partir de 147,99 € | Certideal | Sim |
+| [iPhone 11 64GB](/produto/iphone-11-64gb-recondicionado) | a partir de 172,72 € | Refurbed | Sim |
+| [iPhone 13 128GB](/produto/iphone-13-128gb-recondicionado) | a partir de 265,54 € | Refurbed | Sim |
+
+*Preços consultados a 27 de dezembro de 2026, no catálogo atualizado a 26 de dezembro de 2026. Mudam todos os dias: confirma o preço e as condições com a loja vendedora.*
+
+O caso mais claro é o do iPhone 8 Plus. Estava a partir de 223,99 €, ou seja, mais 76 € do que o iPhone SE (2022) 64GB e mais 51,27 € do que o iPhone 11 64GB. O iPhone XS também estava mais caro do que o iPhone 11. Só o iPhone X, a partir de 161,99 €, custava menos do que o iPhone 11, e a diferença era de apenas 10,73 €.
+
+## Utilização: para quem ainda podem servir?
+
+**Para uma criança, como primeiro telemóvel:** pode servir se a criança só precisar de fazer chamadas e enviar mensagens, e se o aparelho já existir em casa. Se tiveres de o comprar, preferimos um modelo mais recente: as aplicações da escola e de comunicação tendem a exigir sistemas mais atuais. Em qualquer dos casos, configura os controlos parentais no Tempo de ecrã.
+
+**Como telemóvel de reserva:** é a utilização que faz mais sentido. Um iPhone antigo guardado para emergências ainda pode fazer chamadas e enviar mensagens, por exemplo enquanto o principal está a ser reparado. Mesmo aqui, só compensa comprar se o preço for claramente inferior ao de um iPhone 11 ou de um SE (2022).
+
+**Para uso básico:** pode servir para quem faz sobretudo chamadas, ouve música ou usa o telemóvel como GPS secundário. Se a pessoa também usa a aplicação do banco, o MB WAY ou outras aplicações sensíveis, escolhe um modelo com suporte atual.
+
+Se já tens um destes iPhones, não precisas de o deitar fora hoje. Instala todas as atualizações disponíveis e planeia a substituição quando as aplicações essenciais começarem a falhar.
+
+## Alternativas melhores
+
+**iPhone SE (2022):** é a alternativa para quem gosta do botão principal com Touch ID, como no iPhone 8 Plus. Tem o chip A15 Bionic e recebe o iOS 27. O ecrã é pequeno, de 4,7 polegadas, e a bateria é mais limitada. Estava a partir de 147,99 € na versão de 64 GB e a partir de 175,99 € na versão de [128 GB](/produto/iphone-se-2022-128gb-recondicionado), ambas na Certideal. Vê os prós e contras no artigo sobre o [iPhone SE (2022) recondicionado](/blog/iphone-se-2022-recondicionado-2026).
+
+**iPhone 11:** é a alternativa mais próxima para quem quer Face ID e um ecrã maior, como no iPhone X ou no XS. O ecrã é LCD, ao contrário do OLED desses dois modelos, mas o telemóvel é mais recente e recebe o iOS 27. Estava a partir de 172,72 € na Refurbed.
+
+**iPhone 13:** é a escolha mais sensata se o telemóvel vai ser o teu principal durante vários anos. Tem ecrã OLED, 5G e, na versão indicada, 128 GB. Estava a partir de 265,54 € na Refurbed, ou seja, 41,55 € acima do iPhone 8 Plus 64GB. Explicamos melhor para quem serve no artigo [Ainda faz sentido comprar um iPhone 13 em 2026?](/blog/iphone-13-vale-a-pena-2026).
+
+Podes comparar estes e outros modelos por geração na página de [iPhone recondicionado em Portugal](/iphone-recondicionado).
+
+## Perguntas frequentes
+
+**O iPhone 8 Plus e o iPhone X ainda recebem atualizações?**
+A última versão principal do iOS que receberam foi o iOS 16. A Apple ainda lançou uma atualização de segurança, o iOS 16.7.16, a 11 de maio de 2026, mas não garante futuras correções.
+
+**Qual é o mais recente dos três: iPhone 8 Plus, X ou XS?**
+O iPhone XS, de 2018. Chega ao iOS 18 e recebeu uma atualização de segurança a 21 de dezembro de 2026. Ainda assim, não é compatível com o iOS 27.
+
+**Um iPhone X serve para dar a uma criança?**
+Serve para chamadas e mensagens, sobretudo se já o tiveres em casa. Se fores comprar um, tanto o iPhone SE (2022) como o iPhone 11 são melhores escolhas, porque recebem o iOS atual e, nos preços consultados, custavam um valor semelhante ou inferior.
+
+**O que fazer com um iPhone antigo que já não uso?**
+Podes guardá-lo como telemóvel de reserva, depois de atualizares o sistema. Se o venderes, ofereceres ou entregares para reciclagem, termina a sessão na tua conta Apple e apaga todo o conteúdo e todas as definições.`,
+  },
+  {
     slug: "melhor-iphone-recondicionado-por-orcamento",
     title: "Melhor iPhone recondicionado por orçamento em Portugal",
     description:
