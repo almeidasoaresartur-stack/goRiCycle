@@ -7,7 +7,7 @@
     "samsung_phones",
     "google_phones"
   ],
-  "scraped_at": "2026-12-27T10:23:58.558110+00:00",
+  "scraped_at": "2026-12-28T16:55:01.709646+00:00",
   "total_products": 35,
   "products": [
     {
@@ -746,6 +746,6 @@
       "affiliate_network": null
     }
   ],
-  "validated_at": "2026-12-27T11:07:01.703478+00:00",
-  "merged_at": "2026-12-27T11:39:07.285036+00:00"
+  "validated_at": "2026-12-28T17:45:25.671526+00:00",
+  "merged_at": "2026-12-28T17:45:25.909254+00:00"
 }

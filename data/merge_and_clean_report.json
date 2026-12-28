@@ -1,5 +1,5 @@
 {
-  "merged_at": "2026-12-27T11:39:07.333121+00:00",
+  "merged_at": "2026-12-28T17:45:25.967054+00:00",
   "dry_run": false,
   "per_source": [
     {
@@ -14,8 +14,8 @@
     },
     {
       "source": "refurbed",
-      "total": 119,
-      "kept": 119,
+      "total": 123,
+      "kept": 123,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -24,8 +24,8 @@
     },
     {
       "source": "swappie",
-      "total": 81,
-      "kept": 81,
+      "total": 97,
+      "kept": 97,
       "removed": 0,
       "removed_by_relevance": 0,
       "corrections_applied": 0,
@@ -34,10 +34,10 @@
     },
     {
       "source": "certideal",
-      "total": 126,
-      "kept": 124,
+      "total": 129,
+      "kept": 125,
       "removed": 0,
-      "removed_by_relevance": 2,
+      "removed_by_relevance": 4,
       "corrections_applied": 0,
       "marked_unavailable": 0,
       "dropped_unavailable": 0
@@ -54,9 +54,9 @@
     }
   ],
   "combined": {
-    "total_unique": 639,
+    "total_unique": 660,
     "removed_on_merge": 0,
-    "removed_by_relevance": 3,
+    "removed_by_relevance": 5,
     "corrections_applied": 0,
     "marked_unavailable": 0,
     "dropped_unavailable": 0

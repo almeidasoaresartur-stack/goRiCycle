@@ -1,7 +1,7 @@
 {
-  "validated_at": "2026-12-27T11:06:31.854357+00:00",
+  "validated_at": "2026-12-28T17:45:25.647568+00:00",
   "dry_run": false,
-  "check_live": true,
+  "check_live": false,
   "sources": {
     "iservices": {
       "total": 35,
@@ -9,52 +9,44 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 35,
+      "live_checked": 0,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "refurbed": {
-      "total": 119,
-      "kept": 119,
+      "total": 123,
+      "kept": 123,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 119,
-      "live_failed": 119,
+      "live_checked": 0,
+      "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
-      "live_removal_aborted": true
+      "live_removal_aborted": false
     },
     "swappie": {
-      "total": 81,
-      "kept": 81,
+      "total": 97,
+      "kept": 97,
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 81,
+      "live_checked": 0,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
     },
     "certideal": {
-      "total": 127,
-      "kept": 126,
-      "removed": 1,
-      "reasons": {
-        "404 Not Found": 1
-      },
-      "removed_items": [
-        {
-          "model": "iPhone 11 Pro Max meia‑noite",
-          "url": "https://www.certideal.pt/iphone-11-pro-max-recondicionado/iphone-11-pro-max-64-gb-verde-meia‑noite-correto-6007",
-          "reason": "404 Not Found"
-        }
-      ],
-      "live_checked": 127,
-      "live_failed": 1,
+      "total": 129,
+      "kept": 129,
+      "removed": 0,
+      "reasons": {},
+      "removed_items": [],
+      "live_checked": 0,
+      "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
       "live_removal_aborted": false
@@ -65,7 +57,7 @@
       "removed": 0,
       "reasons": {},
       "removed_items": [],
-      "live_checked": 1565,
+      "live_checked": 0,
       "live_failed": 0,
       "inconclusive": {},
       "live_check_stopped": false,
@@ -73,8 +65,8 @@
     }
   },
   "summary": {
-    "total": 1927,
-    "kept": 1926,
-    "removed": 1
+    "total": 1949,
+    "kept": 1949,
+    "removed": 0
   }
 }
