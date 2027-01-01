@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-31T14:42:10.345873+00:00",
+  "run_at": "2027-01-01T15:06:25.064919+00:00",
   "mode": "incremental",
   "categories": [
     "iphones",
@@ -32,40 +32,40 @@
       "skipped_unavailable": 0
     },
     "refurbed": {
-      "total": 122,
+      "total": 118,
       "by_category": {
-        "iphones": 47,
-        "ipads": 30,
-        "tablets": 37,
-        "samsung_phones": 5,
+        "iphones": 46,
+        "ipads": 27,
+        "tablets": 38,
+        "samsung_phones": 4,
         "google_phones": 3
       },
       "errors": 0,
       "timeouts": 0,
       "removed_out_of_stock": 0,
-      "dedup_removed": 12
+      "dedup_removed": 8
     },
     "swappie": {
-      "total": 97,
+      "total": 94,
       "by_category": {
-        "iphones": 68,
-        "ipads": 29
+        "iphones": 66,
+        "ipads": 28
       },
       "errors": 0,
       "removed_out_of_stock": 0
     },
     "certideal": {
-      "total": 145,
+      "total": 147,
       "by_category": {
-        "iphones": 110,
+        "iphones": 111,
         "ipads": 5,
-        "samsung_phones": 30
+        "samsung_phones": 31
       },
       "errors": 0,
       "removed_out_of_stock": 0
     }
   },
-  "grand_total": 1969,
+  "grand_total": 1964,
   "affiliate_revenue_estimate": {
     "iservices": {
       "commission_pct": null,
